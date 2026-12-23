@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semiconductor Careers Tracker — Spring &amp; Summer 2027</title>
+  <title>Semiconductor Careers Tracker — Internships &amp; Full-Time New Grad (2027)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -740,6 +740,93 @@
       h1 { font-size: 1.4rem; }
       .hero { padding: 26px 16px 22px; }
     }
+  
+    .level-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .level-switcher-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .level-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .level-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .level-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .level-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+    .level-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+    .level-btn.active .level-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .badge-level-intern {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .badge-level-ncg {
+      background: #fdf2f8;
+      color: #be185d;
+      border: 1px solid #fbcfe8;
+    }
+    .term-row-disabled {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .term-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-left: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -756,19 +843,17 @@
             </span>
             <h1>Semiconductor Careers Tracker</h1>
           </div>
-          <p class="subtitle">
-            Live-verified Spring &amp; Summer 2027 Bachelor’s-eligible internships and co-ops across the United States, Canada, and Taiwan (including local Taiwan semiconductor leaders).
-          </p>
+          <p class="subtitle">Live-verified official company &amp; ATS 2027 Bachelor’s-eligible internships/co-ops and full-time new grad positions across the United States, Canada, and Taiwan.</p>
         </div>
         <div class="hero-meta">
-          <span class="meta-pill live"><span class="pulse-dot"></span>30 Verified Open Roles</span>
+          <span class="meta-pill live"><span class="pulse-dot"></span>36 Verified Official + Apply</span>
           <span class="meta-pill">Last Verified: December 23, 2026</span>
         </div>
       </div>
       <div class="criteria-bar">
-        <span class="criteria-tag">Direct URL Live-Checked</span>
+        <span class="criteria-tag">Official Domain + Visible Apply Button</span>
         <span class="criteria-tag">BS / BEng / Undergraduate Eligible</span>
-        <span class="criteria-tag">Spring 2027 &amp; Summer 2027 (incl. 8–16 mo co-ops)</span>
+        <span class="criteria-tag">Spring, Summer &amp; Fall 2027 (incl. 8–16 mo co-ops)</span>
         <span class="criteria-tag">No-Sponsorship Bans Excluded</span>
         <span class="criteria-tag">Language &amp; Visa Badges on Taiwan Roles</span>
       </div>
@@ -779,12 +864,12 @@
     <section class="kpi-grid" aria-label="Dashboard summary metrics">
       <div class="kpi-card">
         <div class="kpi-label">Showing Roles</div>
-        <div class="kpi-value" id="kpiTotal">32</div>
-        <div class="kpi-sub">of 30 verified open</div>
+        <div class="kpi-value" id="kpiTotal">36</div>
+        <div class="kpi-sub">of 36 verified official</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">United States</div>
-        <div class="kpi-value" id="kpiUS">15</div>
+        <div class="kpi-value" id="kpiUS">23</div>
         <div class="kpi-sub">Verified open</div>
       </div>
       <div class="kpi-card">
@@ -794,13 +879,28 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Taiwan</div>
-        <div class="kpi-value" id="kpiTW">11</div>
+        <div class="kpi-value" id="kpiTW">7</div>
         <div class="kpi-sub">Expanded local + global</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Companies</div>
-        <div class="kpi-value" id="kpiCompanies">15</div>
+        <div class="kpi-value" id="kpiCompanies">11</div>
         <div class="kpi-sub">in current view</div>
+      </div>
+    </section>
+
+        <section class="level-switcher-bar" aria-label="Switch between Internships and Full-Time New Grad">
+      <div class="level-switcher-label">Role Level</div>
+      <div class="level-toggle" role="tablist" aria-label="Filter by career level">
+        <button type="button" class="level-btn active" data-level="All" role="tab" aria-selected="true">
+          All <span class="level-count" id="level-count-All">36</span>
+        </button>
+        <button type="button" class="level-btn" data-level="Internship" role="tab" aria-selected="false">
+          Internships / Co-op <span class="level-count" id="level-count-Internship">27</span>
+        </button>
+        <button type="button" class="level-btn" data-level="Full-Time New Grad" role="tab" aria-selected="false">
+          Full-Time New Grad <span class="level-count" id="level-count-Full-Time New Grad">9</span>
+        </button>
       </div>
     </section>
 
@@ -808,16 +908,16 @@
       <div class="controls-row">
         <div class="region-tabs" role="tablist" aria-label="Filter by region">
           <button type="button" class="region-tab active" data-region="All" role="tab" aria-selected="true">
-            All <span class="tab-count" id="count-All">30</span>
+            All <span class="tab-count" id="count-All">27</span>
           </button>
           <button type="button" class="region-tab" data-region="Canada" role="tab" aria-selected="false">
             Canada <span class="tab-count" id="count-Canada">6</span>
           </button>
           <button type="button" class="region-tab" data-region="United States" role="tab" aria-selected="false">
-            United States <span class="tab-count" id="count-United States">15</span>
+            United States <span class="tab-count" id="count-United States">16</span>
           </button>
           <button type="button" class="region-tab" data-region="Taiwan" role="tab" aria-selected="false">
-            Taiwan <span class="tab-count" id="count-Taiwan">9</span>
+            Taiwan <span class="tab-count" id="count-Taiwan">5</span>
           </button>
         </div>
 
@@ -855,13 +955,15 @@
         </div>
       </div>
 
-      <div class="chip-section">
+      <div class="chip-section" id="termFilterRow">
         <span class="chip-label">Term:</span>
         <div class="chip-group" id="termChips">
           <button type="button" class="filter-chip term-chip active" data-term="All">All Terms</button>
           <button type="button" class="filter-chip term-chip" data-term="Spring 2027">Spring 2027</button>
           <button type="button" class="filter-chip term-chip" data-term="Summer 2027">Summer 2027</button>
+          <button type="button" class="filter-chip term-chip" data-term="Fall 2027">Fall 2027</button>
         </div>
+        <span class="term-hint" id="termHint" style="display:none;">Applies to Internships / Co-op only</span>
         <button type="button" class="clear-btn" id="clearFiltersBtn">Reset Filters</button>
       </div>
     </section>
@@ -884,10 +986,29 @@
       </summary>
       <div class="audit-body">
         <div class="audit-group">
-          <p style="font-size:0.84rem;line-height:1.55;color:var(--text-secondary);margin:0;">
-            <strong>No Live Public Spring/Summer 2027 BS AE / FAE / Hardware / Sales Postings Yet:</strong>
-            <strong>ASE Holdings (日月光)</strong>, <strong>MediaTek TW</strong>, <strong>Realtek</strong>, <strong>Novatek</strong>, <strong>Nanya</strong>, <strong>Winbond</strong>, <strong>VIS</strong>, <strong>Macronix</strong>, <strong>Phison</strong>, <strong>Alchip</strong>, <strong>Faraday</strong>, <strong>Himax</strong>, <strong>KYEC</strong>, <strong>PTI</strong>, and <strong>ChipMOS</strong> currently have no live public Spring/Summer 2027 Bachelor&rsquo;s AE/FAE/Hardware/Sales postings (most open Summer 2027 cohorts Jan&ndash;Apr 2027). Note: <strong>PTI (力成)</strong> does have a separate Spring 2027 Process/Equipment/Facility semester internship included above as an adjacent track.
-          </p>
+          <h3>Taiwan Local Semi Watchlist (No Live Official Public 2027 BS AE/FAE/HW/Sales Link)</h3>
+          <ul>
+            <li><strong>ASE Holdings (日月光), MediaTek TW, Realtek (瑞昱), Novatek (聯詠), Nanya (南亞科), Winbond (華邦電), VIS (世界先進), Macronix (旺宏), Phison (群聯), Alchip (世芯), Faraday (智原), Himax (奇景), KYEC (京元電), PTI (力成), ChipMOS (南茂):</strong> No live official public Spring/Summer/Fall 2027 Bachelor’s AE/FAE/Hardware/Sales requisition with an Apply button verified on Dec 23, 2026 (most Taiwan Summer 2027 cohorts open Jan–Apr 2027).</li>
+          </ul>
+        </div>
+        <div class="audit-group">
+          <h3>Removed in v4 Strict Audit (Unofficial / Broken / Blocked / Non-Listing)</h3>
+          <ul>
+            <li><strong>Skyworks Ottawa (<code>discovertechnata.com</code>):</strong> Removed — unofficial 3rd-party aggregator domain, no live official Skyworks ATS posting found.</li>
+            <li><strong>GUC (<code>guc-asic.com/tw/recruit</code>):</strong> Removed — generic recruiting overview page only; no specific <code>G260067</code> job detail or Apply button rendered.</li>
+            <li><strong>GlobalFoundries (<code>careers.gf.com/careers/job/563980770505987</code>):</strong> Removed — could not be verified live (repeated fetch failure / policy block).</li>
+            <li><strong>UMC Hsinchu / Tainan (<code>cake.me</code>), PTI / Chipbond / Delta (<code>104.com.tw</code>):</strong> Removed — 3rd-party job boards rather than official company ATS domains; Cake.me URLs blocked automated live verification.</li>
+            <li><strong>Micron (<code>JR118214</code>):</strong> Excluded — Workday posting blocked automated verification (could not confirm live Apply button).</li>
+          </ul>
+        </div>
+        <div class="audit-group">
+          <h3>Excluded for Visa, Degree, or Level Mismatch</h3>
+          <ul>
+            <li><strong>No sponsorship ban:</strong> IBM Canada Technical Engineering Seller Fall Intern 2027 (<code>139617</code> — &ldquo;Must have the ability to work in Canada without sponsorship&rdquo;); NXP US FAE Intern (<code>R-10067221</code>).</li>
+                        <li><strong>New Grad exclusions (Dec 23, 2026):</strong> MPS Taiwan AE New Grad (<code>R-473</code> — Master’s/MSEE required); Synopsys Mississauga ASIC Digital Design (<code>19320</code> — Staff level); NVIDIA US Solutions Architect NCG (<code>JR2024999</code> — closed/no longer accepting); Ciena Ottawa New Grad (<code>R032118</code>, <code>R031622</code> — blocked automated live browse verification).</li>
+            <li><strong>Master’s / PhD only:</strong> Marvell Ottawa Analog Design Intern (<code>2604621</code>), Marvell US (<code>2604515</code>), Marvell Taipei (<code>2603824</code>), Synopsys Marlborough (<code>19939</code>), Synopsys Hsinchu (<code>20210</code>).</li>
+            <li><strong>Prior closed postings:</strong> Micron TW (<code>JR110924</code>), NVIDIA Taipei RDSS (<code>JR2025314</code>), TI (<code>25017613</code>, <code>25017608</code>, <code>25019557</code>), NVIDIA (<code>JR2025245</code>, <code>JR2027982</code>).</li>
+          </ul>
         </div>
       </div>
     </details>
@@ -929,664 +1050,781 @@
     </details>
 
     <p class="footer-note">
-      Semiconductor Careers Tracker · Verified live December 23, 2026 · Double-check deadlines, language expectations, and sponsorship eligibility on each application form.
+      Semiconductor Careers Tracker · Verified Official + Apply · December 23, 2026 · Double-check deadlines, language expectations, and sponsorship eligibility on each application form.
     </p>
   </main>
 
   <script>
     const JOBS = [
-      // UNITED STATES (15)
-      {
-        company: "NVIDIA",
-        monogram: "NV",
-        color: "#528c00",
-        title: "NVIDIA 2027 Internships: Hardware Engineering",
-        location: "Santa Clara, CA, US",
-        region: "United States",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (12 wks)",
-        degree: "BS, MS, or PhD (EE/CE or related)",
-        pay: "$20–$71 USD/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Open (ongoing review)",
-        reqId: "JR2023508",
-        summary: "Covers System Validation (HGX baseboards, DGX servers/workstations), Hardware Design, Mechanical Engineering, and Silicon Solutions. Technical exposure may include Verilog, SystemVerilog, VHDL, Python, PCB design, Linux, MATLAB, and lab instrumentation.",
-        url: "https://jobs.nvidia.com/careers/job/893397027188"
-      },
-      {
-        company: "NVIDIA",
-        monogram: "NV",
-        color: "#528c00",
-        title: "Hardware Applications Engineering Intern, Physical AI – Summer 2027",
-        location: "Santa Clara, CA, US",
-        region: "United States",
-        category: "Application Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027",
-        degree: "BS or MS (EE/Electronics)",
-        pay: "$20–$86 USD/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open (Apply active Dec 23)",
-        reqId: "JR2029120",
-        summary: "Support customers adopting NVIDIA automotive and robotics platforms across pre-sales evaluation, design-in, manufacturing, and sustaining. Review customer schematics and PCB layouts, debug board hardware with scopes/DMMs, write app notes, and build AI-assisted support workflows.",
-        url: "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Hardware-Applications-Engineering-Intern--Physical-AI---Summer-2027_JR2029120"
-      },
-      {
-        company: "NVIDIA",
-        monogram: "NV",
-        color: "#528c00",
-        title: "Technical Marketing Engineer Intern, Physical AI - Summer 2027",
-        location: "Santa Clara, CA, US",
-        region: "United States",
-        category: "Technical Marketing",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027",
-        degree: "Bachelor's or Master's (CS/EE)",
-        pay: "$20–$71 USD/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Open (min. window Dec 26, 2026)",
-        reqId: "JR2031675",
-        summary: "Join NVIDIA's Metropolis team to build and ship demos, agentic Vision AI workflows, and reference applications for launches and GTC keynotes. Collaborate with customers, developers, product management, and global sales on training toolkits, technical blogs, and whitepapers.",
-        url: "https://jobs.nvidia.com/careers/job/893399523589"
-      },
-      {
-        company: "NVIDIA",
-        monogram: "NV",
-        color: "#528c00",
-        title: "Enterprise Platform Technical Marketing Engineer Intern - Summer 2027",
-        location: "Santa Clara, CA, US",
-        region: "United States",
-        category: "Technical Marketing",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027",
-        degree: "BS or MS (CS/CE; grad Dec 2027+)",
-        pay: "$20–$71 USD/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open (Apply active Dec 23)",
-        reqId: "JR2025907",
-        summary: "Stand up end-to-end AI and agentic AI workflows on NVIDIA enterprise platforms, including hardware bring-up, troubleshooting, and OEM partner demo testing. Own a summer \"hero demo\" GPU-accelerated workflow and create technical playbooks, videos, and one-pagers.",
-        url: "https://jobs.nvidia.com/careers/job/893397828680"
-      },
-      {
-        company: "GlobalFoundries",
-        monogram: "GF",
-        color: "#ea580c",
-        title: "Field Application Engineering Intern (Summer 2027)",
-        location: "Santa Clara, CA, US (+1 US site)",
-        region: "United States",
-        category: "Field Application Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (Full-time)",
-        degree: "BS in EE/Science (min. Sophomore, 3.0 GPA)",
-        pay: "$20–$40 USD/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Sep 30, 2026 · Open",
-        reqId: "JR-2604222",
-        summary: "Provide customer-facing technical support alongside GlobalFoundries experts to evaluate semiconductor technologies and drive design wins and tapeout readiness. Align process offerings with customer requirements and author technical documentation covering application challenges.",
-        url: "https://careers.gf.com/careers/job/563980770505987"
-      },
-      {
-        company: "Synopsys",
-        monogram: "SN",
-        color: "#5b21b6",
-        title: "Summer 2027 Technical Sales Internship",
-        location: "Canonsburg, PA, US (On-site)",
-        region: "United States",
-        category: "Technical Sales",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (12 wks, May)",
-        degree: "Bachelor's (Eng/CS/Sales/Business)",
-        pay: "Not listed",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Dec 17, 2026 · Open",
-        reqId: "20092",
-        summary: "Rotate through sales, sales operations, marketing, and account management teams supporting Synopsys's Simulation & Analysis portfolio. Build customer pitches, shadow account managers, and execute hands-on SDR prospecting and outreach.",
-        url: "https://careers.synopsys.com/job/canonsburg/summer-2027-technical-sales-internship/44408/104794755472"
-      },
-      {
-        company: "Synopsys",
-        monogram: "SN",
-        color: "#5b21b6",
-        title: "Summer 2027: Hardware-Assisted Verification & Agentic AI Intern",
-        location: "Sunnyvale, CA, US (In-office)",
-        region: "United States",
-        category: "Solutions Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (12 wks, May)",
-        degree: "BS or MS (EE/CE/CS or related)",
-        pay: "Not listed",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Dec 9, 2026 · Open",
-        reqId: "20029",
-        summary: "Work on next-generation Hardware-Assisted Verification spanning emulation, FPGA prototyping, protocol VIP, and SoC verification. Apply Agentic AI/LLMs and Python/C++/SystemVerilog automation alongside R&D and Applications Engineering to accelerate debug and triage.",
-        url: "https://careers.synopsys.com/job/sunnyvale/summer-2027-hardware-assisted-verification-and-agentic-ai-intern/44408/104441828240"
-      },
-      {
-        company: "Cadence",
-        monogram: "CD",
-        color: "#dc2626",
-        title: "CST Application Engineer Intern - Silicon",
-        location: "San Jose, CA, US",
-        region: "United States",
-        category: "Application Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (3 months)",
-        degree: "Bachelor's (rising senior EE/CE/STEM)",
-        pay: "$28.60–$53.12 USD/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Active 30+ days · Open",
-        reqId: "R56655",
-        summary: "Cohort-based internship inside Cadence's Customer Success Team covering digital/analog IC design, physical design, verification, hardware emulation, signoff analysis, and AI-enhanced flows. Work alongside application engineers and technical sales support teams.",
-        url: "https://cadence.wd1.myworkdayjobs.com/en-US/Univ_Careers/job/CST-Application-Engineer-Intern---Silicon_R56655"
-      },
-      {
-        company: "Amazon",
-        monogram: "AZ",
-        color: "#d97706",
-        title: "ASIC Engineer Intern, Summer 2027",
-        location: "Sunnyvale, CA, US (+ major US hubs)",
-        region: "United States",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (12 wks max)",
-        degree: "Bachelor's (EE/CE, grad Oct 2027–Dec 2030)",
-        pay: "$126,920/yr annualized",
-        visaBadge: "US program enrolled",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Oct 13, 2026 · Open",
-        reqId: "10576619",
-        summary: "Contribute to logic design, verification, post-silicon validation, and design automation for Amazon custom silicon solutions. Collaborate closely with physical design and SoC architecture teams using C/C++ and SystemVerilog.",
-        url: "https://www.amazon.jobs/en-gb/jobs/10576619/asic-engineer-intern-summer-2027"
-      },
-      {
-        company: "Amazon",
-        monogram: "AZ",
-        color: "#d97706",
-        title: "Hardware Development Engineer Intern, Summer 2027",
-        location: "Sunnyvale, CA / North Reading, MA / Hawthorne, CA",
-        region: "United States",
-        category: "Hardware Engineer",
-        terms: ["Spring 2027", "Summer 2027"],
-        termLabel: "Spring & Summer 2027 (12 wks)",
-        degree: "Bachelor's (EE/CE/Systems, grad Oct 2026–Dec 2029)",
-        pay: "$109.6k–$128.6k/yr",
-        visaBadge: "US program enrolled",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Oct 13, 2026 · Open",
-        reqId: "10578090",
-        summary: "Design, debug, validate, and optimize consumer hardware products alongside senior electrical engineers from concept through manufacturing builds. Work spans schematic design, hardware validation, LabVIEW/HPVEE test automation, and embedded debugging.",
-        url: "https://www.amazon.jobs/zh/jobs/10578090/hardware-development-engineer-intern-summer-2027"
-      },
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "Electrical Validation Engineer Intern",
-        location: "San Jose, CA, US (On-site)",
-        region: "United States",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Early Career (Summer)",
-        degree: "BS, MS, or PhD (EE/CE/Physics)",
-        pay: "$35–$55 USD/hr + $500/wk",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4724534005",
-        summary: "Run repeatable electrical measurements and validation workflows for high-speed AI infrastructure hardware using oscilloscopes, BERTs, VNAs, and temperature chambers. Analyze signal-quality and power data and automate lab measurements in Python or shell scripts.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4724534005"
-      },
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "Hardware Design Engineer Intern",
-        location: "San Jose, CA, US (On-site)",
-        region: "United States",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Early Career (Summer)",
-        degree: "BS, MS, or PhD (EE/CE or related)",
-        pay: "Paid internship",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4728560005",
-        summary: "Join Electrical Design to develop boards and platforms for Astera Labs PCIe, Ethernet, and CXL connectivity products. Create and review OrCAD schematics, support PCB placement/routing, evaluate components, and perform lab board bring-up and debug.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4728560005"
-      },
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "Hardware Electrical Validation Intern",
-        location: "San Jose, CA, US (On-site)",
-        region: "United States",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Early Career (Summer)",
-        degree: "EE/CE degree (undergrad eligible)",
-        pay: "$35–$55 USD/hr + $500/wk",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4740145005",
-        summary: "Support board bring-up, impedance/short checks, power-rail and clock validation, I²C-tree checks, and MCU firmware loading on systems using Astera Labs chips. Execute power noise, ripple, and transient tests alongside Hardware and ASIC teams.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4740145005"
-      },
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "Product Applications Engineer Intern (Leo)",
-        location: "San Jose, CA, US (On-site)",
-        region: "United States",
-        category: "Application Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Early Career (Summer)",
-        degree: "BS or MS (EE/CE or related)",
-        pay: "$35–$55 USD/hr + $500/wk",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4732216005",
-        summary: "Support customer and partner integration of Astera Labs' Leo CXL Smart Memory Controller across lab debug, firmware regression, and interoperability testing. Author product briefs, datasheets, application notes, and debug guides while partnering with FAE and sales.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732216005"
-      },
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "Product Marketing Intern",
-        location: "San Jose, CA, US",
-        region: "United States",
-        category: "Technical Marketing",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Early Career (Summer)",
-        degree: "BS or MS (Eng/Business/Marketing)",
-        pay: "$35–$55 USD/hr + $500/wk",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4732835005",
-        summary: "Partner with product line management, sales, and FAE teams to translate PCIe, CXL, and Ethernet connectivity technology into hyperscale customer messaging. Build sales-enablement collateral, competitive analyses, launch decks, and demo narratives.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732835005"
-      },
-
-      // CANADA (6)
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "Product Applications Engineer Intern (Scorpio)",
-        location: "Vancouver, BC, Canada",
-        region: "Canada",
-        category: "Application Engineer",
-        terms: ["Spring 2027", "Summer 2027"],
-        termLabel: "2027 Early Career Co-op",
-        degree: "BS, MS, or PhD (EE/CE/CS)",
-        pay: "CAD $35–$55/hr",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4732364005",
-        summary: "Help customers evaluate, integrate, and debug Scorpio high-speed connectivity solutions (PCIe, CXL, SerDes) using evaluation boards and telemetry logs. Support interoperability testing, Python/C++ automation scripts, and technical collateral such as app notes and debug guides.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732364005"
-      },
-      {
-        company: "Astera Labs",
-        monogram: "AL",
-        color: "#0284c7",
-        title: "System Validation Engineer Intern (Vancouver)",
-        location: "Vancouver, BC, Canada (On-site)",
-        region: "Canada",
-        category: "Hardware Engineer",
-        terms: ["Spring 2027", "Summer 2027"],
-        termLabel: "Spring/Summer 2027 (8 mos)",
-        degree: "BS, MS, or PhD (EE/CE/CS)",
-        pay: "Not listed",
-        visaBadge: "Asks sponsorship Q",
-        visaType: "note",
-        langBadge: "",
-        status: "Verified open · Greenhouse",
-        reqId: "4729021005",
-        summary: "Validate integrated data-center connectivity hardware, firmware, and applications across PCIe, CXL, Ethernet, and I2C/I3C interfaces. Own repeatable test workflows, automate feature validation in Python/C/C++/Bash, debug telemetry logs, and build validation dashboards.",
-        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4729021005"
-      },
-      {
-        company: "Skyworks Solutions",
-        monogram: "SW",
-        color: "#1e40af",
-        title: "RF Application Engineering Co-Op",
-        location: "Ottawa, ON, Canada",
-        region: "Canada",
-        category: "Application Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (12 mos, June)",
-        degree: "BS or MS (EE or related)",
-        pay: "CAD $28.50–$44.00/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Dec 17, 2026 · Open",
-        reqId: "79265",
-        summary: "Join the Mobile Solutions Connectivity team evaluating WiFi/connectivity RF front-end devices (PA, LNA, switches). Responsibilities include customer board tuning, RF lab testing with VNAs and spectrum analyzers, schematic/layout reviews, and characterization.",
-        url: "https://jobs.discovertechnata.com/companies/skyworks-solutions/jobs/103248617-rf-application-engineering-co-op"
-      },
-      {
-        company: "Marvell",
-        monogram: "MV",
-        color: "#b91c1c",
-        title: "Data Center Silicon Hardware Engineering Intern - BS - 2027 Co-Op",
-        location: "Ottawa / Toronto, ON, Canada",
-        region: "Canada",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Co-op",
-        degree: "BS (EE/CE or related)",
-        pay: "CAD $32–$43/hr",
-        visaBadge: "EAR review possible",
-        visaType: "note",
-        langBadge: "",
-        status: "Active 30+ days · Open",
-        reqId: "2604525",
-        summary: "Develop custom silicon powering next-generation AI computing, networking, and connectivity. Work on RTL design, verification, synthesis, and automation using Verilog/SystemVerilog, UVM, formal verification, and C/C++/Python.",
-        url: "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/Ottawa-Canada/Data-Center-Silicon-Hardware-Engineering-Intern---BS---2027-Co-Op_2604525"
-      },
-      {
-        company: "Marvell",
-        monogram: "MV",
-        color: "#b91c1c",
-        title: "IC Validation Engineer Intern - BS/MS - 2027 Co-Op",
-        location: "Ottawa (Kanata), ON, Canada (On-site)",
-        region: "Canada",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "2027 Co-op (8–12 mos)",
-        degree: "BS or MS (CS/EE or related)",
-        pay: "CAD $30–$41/hr",
-        visaBadge: "EAR review possible",
-        visaType: "note",
-        langBadge: "",
-        status: "Active 30+ days · Open",
-        reqId: "2603925",
-        summary: "Perform lab silicon bring-up for high-speed mixed-signal DSP chips, measuring TX/RX performance and verifying digital and analog features. Assemble lab test stations and write Python automation scripts for validation.",
-        url: "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/IC-Validation-Engineer-Intern---BS-MS---2027-Co-Op_2603925"
-      },
-      {
-        company: "Synopsys",
-        monogram: "SN",
-        color: "#5b21b6",
-        title: "Summer 2027: Engineering Documentation and AI Automation Internship (16-Month Co-op)",
-        location: "Nepean (Ottawa), ON, Canada (Hybrid)",
-        region: "Canada",
-        category: "Solutions Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (16 mos, May)",
-        degree: "Bachelor's (CE/EE/SE/CS, 3+ yrs done)",
-        pay: "CAD $30–$36/hr",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "",
-        status: "Posted Nov 8, 2026 · Open",
-        reqId: "19227",
-        summary: "Review and enhance customer-facing semiconductor and IP engineering documentation across distributed engineering and applications teams. Build Python and LLM AI-assisted automation workflows to verify specs, tables, and diagrams.",
-        url: "https://careers.synopsys.com/job/nepean/summer-2027-engineering-documentation-and-ai-automation-internship-16-month-co-op/44408/103136134960"
-      },
-
-      // TAIWAN (9 — Expanded with local semiconductor leaders)
-      {
-        company: "Google",
-        monogram: "G",
-        color: "#2563eb",
-        title: "Hardware Engineering Intern, 2027",
-        location: "Taipei / New Taipei (Banqiao), Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (10–12 wks)",
-        degree: "BS, MS, or PhD (EE/CE/CS, penultimate yr)",
-        pay: "Not listed",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "English required",
-        status: "Deadline: Jan 15, 2027",
-        reqId: "73308226560369350",
-        summary: "Design, build, test, and validate systems for Google computing infrastructure and consumer hardware across Electrical Hardware, System Hardware, and Power Testing. Skills include board design/bring-up, SI/PI, FPGA, embedded systems, or Python/MATLAB/C++.",
-        url: "https://www.google.com/about/careers/applications/jobs/results/73308226560369350-hardware-engineering-intern-2027"
-      },
-      {
-        company: "Google",
-        monogram: "G",
-        color: "#2563eb",
-        title: "Product Design Engineering Intern, 2027",
-        location: "Taipei / New Taipei (Banqiao), Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (10–12 wks)",
-        degree: "BS or MS (EE/CE/Product Design, penultimate yr)",
-        pay: "Not listed",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "English required",
-        status: "Deadline: Jan 15, 2027",
-        reqId: "136501832733074118",
-        summary: "Partner with Google hardware teams to design, prototype, and scale consumer electronics using CAD tools (Creo/ProE/NX) and simulation. Contribute to structural, thermal, and hardware validation work for next-generation devices.",
-        url: "https://www.google.com/about/careers/applications/jobs/results/136501832733074118-product-design-engineering-intern-2027?hl=ja_jp&jlo=jajp&page=48"
-      },
-      {
-        company: "TSMC (台積電)",
-        monogram: "TS",
-        color: "#334155",
-        title: "2027 TSMC DNA Internship",
-        location: "Hsinchu, Tainan, Taichung & TW sites",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (Flexible)",
-        degree: "Enrolled student (BS/MS, 2028 grads prioritized)",
-        pay: "Not listed",
-        visaBadge: "Intern visa supported",
-        visaType: "good",
-        langBadge: "English / TOCFL later",
-        status: "Posted Nov 6, 2026 · Interviews Dec–Mar",
-        reqId: "22835",
-        summary: "Flagship Taiwan internship across R&D (Semiconductor Process, IC Design, DTP, IIP, PSI), Operations (EE, PIE, PE, MFG, FAC, QR), and Corporate tracks. TSMC explicitly supports intern working visas for foreign students.",
-        url: "https://careers.tsmc.com/en_US/careers/JobDetail/2027-TSMC-DNA-Internship/22835"
-      },
-      {
-        company: "GUC / Global Unichip Corp. (創意電子)",
-        monogram: "GU",
-        color: "#4f46e5",
-        title: "G260067-IP Verification Engineer (實習生)",
-        location: "Hsinchu, Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        adjacentTag: "IP Verification",
-        terms: ["Spring 2027", "Summer 2027"],
-        termLabel: "Active Lead · Confirm term on 104",
-        degree: "Bachelor's eligible",
-        pay: "Not listed",
-        visaBadge: "TW local portal",
-        visaType: "note",
-        langBadge: "Mandarin working env.",
-        status: "Active lead (confirm live button on 104)",
-        reqId: "G260067",
-        summary: "Hands-on IP Verification internship covering evaluation board (EVB) bring-up and PLL/UCIe IP testing at Global Unichip Corp. in Hsinchu. Listed as an active lead on GUC's recruiting portal—confirm live application button on 104 before applying.",
-        url: "https://www.guc-asic.com/tw/recruit"
-      },
-      {
-        company: "PSMC / Powerchip (力積電)",
-        monogram: "PS",
-        color: "#0f766e",
-        title: "【預聘】實習工程師 (2027 Talent Pre-Hire & Intern)",
-        location: "Hsinchu, Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        adjacentTag: "Adjacent: Process / Equipment / R&D",
-        terms: ["Spring 2027", "Summer 2027"],
-        termLabel: "Spring 2027 (2027/04–2027/06)",
-        degree: "BS Junior+ (大三以上) / MS (EE/Physics/MatSci)",
-        pay: "NTD 35,000–40,000/mo + NTD 20,000 bonus",
-        visaBadge: "TW local portal",
-        visaType: "note",
-        langBadge: "Mandarin preferred",
-        status: "Apply window: 2026/10–2027/01",
-        reqId: "PSMC-2027",
-        summary: "Powerchip's 2027 Talent Pre-Hire & Intern program spanning adjacent Process, Equipment, Integration, and R&D Engineering tracks (3+ days/week for Spring 2027/04–2027/06; Summer cohort follows). Includes mentor program and NTD 20,000 bonus on full-time conversion.",
-        url: "https://www.powerchip.com/zh-tw/join/index/other?d_target=bottom-link-title"
-      },
-      {
-        company: "PTI (力成科技)",
-        monogram: "PT",
-        color: "#1e3a8a",
-        title: "【學期實習】製程 / 設備 / 廠務工程師 - 湖口廠 (2027/2月起)",
-        location: "Hukou (Hsinchu), Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        adjacentTag: "Adjacent: Process / Equipment / Facility",
-        terms: ["Spring 2027"],
-        termLabel: "Spring 2027 (Feb–Jun)",
-        degree: "BS Senior / MS (大四、碩二)",
-        pay: "NTD 42k–48k+/mo",
-        visaBadge: "TW local portal",
-        visaType: "note",
-        langBadge: "Mandarin working env.",
-        status: "Active on 104 · Free dorm",
-        reqId: "104-96tqd",
-        summary: "Powertech Technology's Spring 2027 semester internship across Packaging Process, Equipment, and Facility Engineering at Hukou and Hsinchu Science Park plants. Offers competitive monthly pay and free dormitory housing (utilities separate).",
-        url: "https://www.104.com.tw/jobs/apply/analysis/96tqd"
-      },
-      {
-        company: "Chipbond (頎邦科技)",
-        monogram: "CB",
-        color: "#7c3aed",
-        title: "【2027-學年實習專區】企業學年實習生 (11 Engineering Tracks)",
-        location: "Hukou / Hsinchu Science Park, Taiwan",
-        region: "Taiwan",
-        category: "Application Engineer",
-        terms: ["Summer 2027"],
-        termLabel: "Summer 2027 (Jul 2027–Jun 2028)",
-        degree: "BS Senior / MS (大四或碩二)",
-        pay: "NTD 32k–40k/mo",
-        visaBadge: "TW local portal",
-        visaType: "note",
-        langBadge: "Mandarin working env.",
-        status: "Active on 104 (Dec 10, 2026)",
-        reqId: "104-8jfka",
-        summary: "Full-year semiconductor packaging & test co-op spanning 11 tracks including Customer Engineering (客戶工程), Test Product, Packaging Process/Equipment, AI Software, and Smart Manufacturing. Includes dedicated mentor and conversion path to full-time.",
-        url: "https://www.104.com.tw/job/similar/8jfka"
-      },
-      {
-        company: "Delta Electronics (台達電子)",
-        monogram: "DE",
-        color: "#0369a1",
-        title: "【2027產學實習】PE助理工程師_台灣區製造本部",
-        location: "Zhongli / Taoyuan / Taichung / Tainan, Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        adjacentTag: "Adjacent: PE / Manufacturing",
-        terms: ["Spring 2027", "Summer 2027"],
-        termLabel: "Spring (Feb–Jun) / 1-yr (Jul–Jun)",
-        degree: "Bachelor's (大學, Junior/Senior)",
-        pay: "NTD 37,000+/mo",
-        visaBadge: "Int'l interns noted",
-        visaType: "note",
-        langBadge: "Mandarin preferred",
-        status: "Active on 104 (Dec 2026)",
-        reqId: "104-958mq",
-        summary: "Full-time industrial/manufacturing internship covering process analysis, production equipment maintenance and automation upgrades, new production tech deployment, and project ownership across Delta's Taiwan manufacturing headquarters.",
-        url: "https://www.104.com.tw/jobs/apply/analysis/958mq"
-      },
-      {
-        company: "UMC (聯電)",
-        monogram: "UM",
-        color: "#155e75",
-        title: "半導體設備實習生_竹科 (Local)",
-        location: "Hsinchu Science Park, Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        adjacentTag: "Adjacent: Equipment Engineer",
-        terms: ["Spring 2027"],
-        termLabel: "Spring 2027 (2027/02–2027/06)",
-        degree: "BS Senior (大四理工科系)",
-        pay: "NTD 40,000+/mo",
-        visaBadge: "TW local track",
-        visaType: "note",
-        langBadge: "Mandarin required",
-        status: "Active on Cake.me & 104 (rolling)",
-        reqId: "Cake-1lMG2S / 104-40rps",
-        summary: "Hands-on fab equipment maintenance, troubleshooting, and data collection internship with mentor support and company dorm access in Hsinchu Science Park. Also listed on 104 (40rps, updated Dec 21, 2026; initial university bulletin noted Nov 6, 2026 until filled).",
-        url: "https://global.cake.me/1lMG2S"
-      },
-      {
-        company: "UMC (聯電)",
-        monogram: "UM",
-        color: "#0e7490",
-        title: "半導體設備實習生_外籍生_南科 (Foreign Students)",
-        location: "Tainan (STSP), Taiwan",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        adjacentTag: "Adjacent: Equipment Engineer",
-        terms: ["Spring 2027"],
-        termLabel: "Spring 2027 (2027/02–2027/06)",
-        degree: "BS Senior (Foreign students in TW)",
-        pay: "NTD 231+/hr (20 hrs/wk)",
-        visaBadge: "Foreign students eligible",
-        visaType: "good",
-        langBadge: "Mandarin-fluent required",
-        status: "Active on Cake.me · Rolling",
-        reqId: "Cake-UMC-STSP",
-        summary: "Dedicated foreign-student fab equipment internship at UMC's Southern Taiwan Science Park (STSP) campus in Tainan, 20 hrs/week during Spring 2027 (2027/02–2027/06). Explicitly requires fluent Mandarin (listening, speaking, reading, writing).",
-        url: "https://www.cake.me/companies/umc/jobs/semiconductor-equipment-intern-southern-university-of-science-and-technology-senior-students-c07"
-      },
-      {
-        company: "Logitech",
-        monogram: "LG",
-        color: "#0d9488",
-        title: "(Spring Internship) Electrical Engineering Intern",
-        location: "Hsinchu, Taiwan (Hybrid, Part-time)",
-        region: "Taiwan",
-        category: "Hardware Engineer",
-        terms: ["Spring 2027"],
-        termLabel: "Spring 2027 (Mar 2 – Jun 30)",
-        degree: "EE / Electronic Comm. background",
-        pay: "Not listed",
-        visaBadge: "No exclusion listed",
-        visaType: "note",
-        langBadge: "English bonus",
-        status: "Posted Dec 2026 · Open",
-        reqId: "148666",
-        summary: "Support Logitech's Hsinchu Electrical Engineering team on RF and baseband product iteration. Conduct antenna design simulation (HFSS), build physical prototypes, and run performance measurements.",
-        url: "https://logitech.wd5.myworkdayjobs.com/en-US/Logitech/job/XMLNAME--Spring-Internship--Electrical-Engineering-Intern_148666"
-      }
-    ];
+  {
+    "company": "NVIDIA",
+    "reqId": "JR2023508",
+    "title": "NVIDIA 2027 Internships: Hardware Engineering",
+    "location": "Santa Clara, CA (plus multi-US)",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Summer 2027"
+    ],
+    "termLabel": "Spring / Summer 2027",
+    "degree": "BS / MS / PhD",
+    "pay": "$20–$71/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Hardware engineering internship covering chip design, verification, silicon validation, architecture, and board/system engineering across NVIDIA GPUs and AI platforms. Open to BS/MS/PhD students; Apply Now button verified live on NVIDIA Careers.",
+    "url": "https://jobs.nvidia.com/careers/job/893397027188",
+    "level": "Internship"
+  },
+  {
+    "company": "NVIDIA",
+    "reqId": "JR2029120",
+    "title": "Hardware Applications Engineering Intern, Physical AI – Summer 2027",
+    "location": "Santa Clara, CA",
+    "region": "United States",
+    "category": "Application Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "$20–$86/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Supports Physical AI hardware platforms, customer reference designs, and board/system debug. Note: posting states applications accepted at least until Dec 4, 2026, and Apply button remains live on Workday.",
+    "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Hardware-Applications-Engineering-Intern--Physical-AI---Summer-2027_JR2029120",
+    "level": "Internship"
+  },
+  {
+    "company": "NVIDIA",
+    "reqId": "JR2031675",
+    "title": "Technical Marketing Engineer Intern, Physical AI - Summer 2027",
+    "location": "Santa Clara, CA",
+    "region": "United States",
+    "category": "Technical Marketing",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "$20–$71/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Creates technical demos, competitive analyses, and developer/customer collateral for NVIDIA Physical AI products. Posting indicates applications accepted at least until Dec 26, 2026; Apply Now verified live.",
+    "url": "https://jobs.nvidia.com/careers/job/893399523589",
+    "level": "Internship"
+  },
+  {
+    "company": "NVIDIA",
+    "reqId": "JR2025907",
+    "title": "Enterprise Platform Technical Marketing Engineer Intern - Summer 2027",
+    "location": "Santa Clara, CA",
+    "region": "United States",
+    "category": "Technical Marketing",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "$20–$71/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Builds enterprise AI/data-center platform demos, technical benchmarks, and customer-facing technical content. Note: posting states at least until Nov 29, 2026, and Apply Now remains live on NVIDIA Careers.",
+    "url": "https://jobs.nvidia.com/careers/job/893397828680",
+    "level": "Internship"
+  },
+  {
+    "company": "Synopsys",
+    "reqId": "20092",
+    "title": "Summer 2027 Technical Sales Internship",
+    "location": "Canonsburg, PA",
+    "region": "United States",
+    "category": "Technical Sales",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS",
+    "pay": "See posting",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Supports technical pre-sales, customer demos, and EDA/engineering solution engagements alongside account teams. Posted Dec 17, 2026; Bachelor's eligible with Apply button verified live.",
+    "url": "https://careers.synopsys.com/job/canonsburg/summer-2027-technical-sales-internship/44408/104794755472",
+    "level": "Internship"
+  },
+  {
+    "company": "Synopsys",
+    "reqId": "20029",
+    "title": "Summer 2027: Hardware-Assisted Verification & Agentic AI Intern",
+    "location": "Sunnyvale, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "See posting",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Works on hardware-assisted verification (emulation/prototyping) combined with agentic AI workflows for SoC verification. Posted Dec 9, 2026; Apply button verified live on Synopsys Careers.",
+    "url": "https://careers.synopsys.com/job/sunnyvale/summer-2027-hardware-assisted-verification-and-agentic-ai-intern/44408/104441828240",
+    "level": "Internship"
+  },
+  {
+    "company": "Cadence",
+    "reqId": "R56655",
+    "title": "CST Application Engineer Intern - Silicon",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Application Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS (rising senior)",
+    "pay": "$28.60–$53.12/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Silicon application engineering internship helping customers deploy and debug Cadence tools and silicon flows. Open to rising BS seniors; Apply button verified live on Workday.",
+    "url": "https://cadence.wd1.myworkdayjobs.com/en-US/Univ_Careers/job/CST-Application-Engineer-Intern---Silicon_R56655",
+    "level": "Internship"
+  },
+  {
+    "company": "Amazon",
+    "reqId": "10576619",
+    "title": "ASIC Engineer Intern, Summer 2027",
+    "location": "Sunnyvale, CA (plus multi-US)",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS (grad Oct 2027–Dec 2030)",
+    "pay": "$126,920/yr eq.",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Custom silicon ASIC design, verification, and implementation internship across Amazon hardware/Annapurna teams. Posted Oct 13, 2026; Apply now button verified live on amazon.jobs.",
+    "url": "https://www.amazon.jobs/en-gb/jobs/10576619/asic-engineer-intern-summer-2027",
+    "level": "Internship"
+  },
+  {
+    "company": "Amazon",
+    "reqId": "10578090",
+    "title": "Hardware Development Engineer Intern, Summer 2027 (Winter/Summer/Fall)",
+    "location": "Sunnyvale, CA / North Reading, MA / Hawthorne, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027"
+    ],
+    "termLabel": "Winter / Summer / Fall 2027",
+    "degree": "BS (grad Oct 2026–Dec 2029)",
+    "pay": "$109,650–$128,630/yr eq.",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Board/system hardware development, schematic/layout support, and lab bring-up. Posting explicitly supports Winter (Jan/Feb 2027), Summer (May/Jun 2027), and Fall (Aug/Sep 2027) start dates; Apply verified live.",
+    "url": "https://www.amazon.jobs/zh/jobs/10578090/hardware-development-engineer-intern-summer-2027",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4724534005",
+    "title": "Electrical Validation Engineer Intern",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS / PhD",
+    "pay": "$35–$55/hr + $500/wk",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "High-speed PCIe/CXL/Ethernet silicon electrical validation using oscilloscopes, BERTs, and Python automation. Submit application button verified live on Astera Labs Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4724534005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4728560005",
+    "title": "Hardware Design Engineer Intern",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS / PhD",
+    "pay": "$35–$55/hr + $500/wk",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Supports OrCAD schematic capture, component selection, PCB layout reviews, and lab board bring-up for AI connectivity hardware. Submit application button verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4728560005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4740145005",
+    "title": "Hardware Electrical Validation Intern",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS / PhD",
+    "pay": "$35–$55/hr + $500/wk",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Executes board- and silicon-level electrical validation and automated lab characterization on rack-scale AI connectivity platforms. Submit application button verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4740145005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4729020005",
+    "title": "Hardware Lab Engineer Intern (Co-Op, Spring or Fall only)",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Fall 2027"
+    ],
+    "termLabel": "Spring (Jan–Apr) / Fall (Sep–Dec) 2027",
+    "degree": "BS / MS",
+    "pay": "$35–$55/hr + $500/wk",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "NEW Fall/Spring 2027 role. Assembles, programs, and troubleshoots PCBA/evaluation platforms using scopes, VNAs, sourcemeters, and Python automation. Explicitly for Jan–Apr 2027 or Sep–Dec 2027 terms.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4729020005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4732216005",
+    "title": "Product Applications Engineer Intern (Leo)",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Application Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "$35–$55/hr + $500/wk",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Customer-facing product applications engineering for Leo CXL memory connectivity controllers—lab debug, reference platforms, and customer issue resolution. Submit application verified live.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732216005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4732835005",
+    "title": "Product Marketing Intern",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Technical Marketing",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "$35–$55/hr + $500/wk",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Supports AI infrastructure semiconductor positioning, market research, competitive benchmarking, and product launch collateral. Submit application button verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732835005",
+    "level": "Internship"
+  },
+  {
+    "company": "DensityAI",
+    "reqId": "4435621009",
+    "title": "Technical Intern (Summer & Fall 2027)",
+    "location": "Mountain View, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027",
+      "Fall 2027"
+    ],
+    "termLabel": "Summer & Fall 2027",
+    "degree": "BS / MS / PhD",
+    "pay": "$122,000–$125,000/yr eq.",
+    "visaBadge": "Visa Sponsored (H-1B/TN/OPT)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "NEW Fall 2027 startup lead. Custom AI accelerator hardware path covering RTL, DV, physical design, DFT, packaging, SI/PI, board bring-up, thermal, and reliability. Explicitly sponsors visas (H-1B, O-1, TN, E-3, OPT/STEM-OPT).",
+    "url": "https://job-boards.greenhouse.io/densityai/jobs/4435621009",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4732364005",
+    "title": "Product Applications Engineer Intern (Scorpio)",
+    "location": "Vancouver, BC",
+    "region": "Canada",
+    "category": "Application Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS / PhD",
+    "pay": "CAD $35–$55/hr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Works on Scorpio AI fabric switch customer applications, board bring-up, lab validation, and technical customer support in Vancouver. Submit application button verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732364005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4729021005",
+    "title": "System Validation Engineer Intern (Vancouver)",
+    "location": "Vancouver, BC",
+    "region": "Canada",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Summer 2027"
+    ],
+    "termLabel": "8-mo Co-op (2027)",
+    "degree": "BS / MS / PhD",
+    "pay": "See posting",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "8-month system validation co-op testing high-speed AI connectivity silicon and rack-level systems in Vancouver. Submit application button verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4729021005",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4739957005",
+    "title": "Firmware Engineer Intern Summer Co-op",
+    "location": "Vancouver, BC",
+    "region": "Canada",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027 (4+ mo)",
+    "degree": "BS",
+    "pay": "CAD $45–$55/hr",
+    "visaBadge": "Canadian work auth required",
+    "langBadge": "English",
+    "adjacentTag": "Embedded / Firmware",
+    "status": "Verified Official + Apply",
+    "summary": "NEW Vancouver co-op. Embedded C/Python firmware and microcontroller subsystem development with JTAG/hardware bring-up and customer-facing debug for PCIe/CXL/Ethernet SoCs. Submit application verified live.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4739957005",
+    "level": "Internship"
+  },
+  {
+    "company": "Marvell",
+    "reqId": "2604525",
+    "title": "Data Center Silicon Hardware Engineering Intern - BS - 2027 Co-Op",
+    "location": "Ottawa / Toronto, ON",
+    "region": "Canada",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Summer 2027"
+    ],
+    "termLabel": "2027 Co-Op",
+    "degree": "BS",
+    "pay": "CAD $32–$43/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Bachelor's-level data center silicon hardware engineering co-op supporting design, bring-up, and lab verification in Ottawa or Toronto. Apply button verified live on Workday.",
+    "url": "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/Ottawa-Canada/Data-Center-Silicon-Hardware-Engineering-Intern---BS---2027-Co-Op_2604525",
+    "level": "Internship"
+  },
+  {
+    "company": "Marvell",
+    "reqId": "2603925",
+    "title": "IC Validation Engineer Intern - BS/MS - 2027 Co-Op",
+    "location": "Ottawa / Kanata, ON",
+    "region": "Canada",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027"
+    ],
+    "termLabel": "8–12 mo Co-Op (2027)",
+    "degree": "BS / MS",
+    "pay": "CAD $30–$41/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "8–12 month IC validation co-op executing lab characterization, automated test scripts, and silicon debug. Multi-term span covers 2027; Apply button verified live on Workday.",
+    "url": "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/IC-Validation-Engineer-Intern---BS-MS---2027-Co-Op_2603925",
+    "level": "Internship"
+  },
+  {
+    "company": "Synopsys",
+    "reqId": "19227",
+    "title": "Summer 2027: Engineering Documentation and AI Automation Internship (16-Month Co-op)",
+    "location": "Nepean / Ottawa, ON",
+    "region": "Canada",
+    "category": "Solutions Engineer",
+    "terms": [
+      "Summer 2027",
+      "Fall 2027"
+    ],
+    "termLabel": "16-mo (May 2027–Aug 2028)",
+    "degree": "BS",
+    "pay": "CAD $30–$36/hr",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "16-month co-op spanning Summer 2027 through Fall 2027 and Summer 2028, building engineering documentation workflows and AI automation tooling for EDA/IP solutions. Apply button verified live.",
+    "url": "https://careers.synopsys.com/job/nepean/summer-2027-engineering-documentation-and-ai-automation-internship-16-month-co-op/44408/103136134960",
+    "level": "Internship"
+  },
+  {
+    "company": "Google",
+    "reqId": "73308226560369350",
+    "title": "Hardware Engineering Intern, 2027",
+    "location": "Taipei / Banqiao, Taiwan",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027 (deadline Jan 15, 2027)",
+    "degree": "BS / MS / PhD (penultimate yr)",
+    "pay": "See posting",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Hardware design, verification, and testing internship on Google Devices & Services teams in Taipei/Banqiao. Application deadline Jan 15, 2027; Apply button verified live on Google Careers.",
+    "url": "https://www.google.com/about/careers/applications/jobs/results/73308226560369350-hardware-engineering-intern-2027",
+    "level": "Internship"
+  },
+  {
+    "company": "Google",
+    "reqId": "136501832733074118",
+    "title": "Product Design Engineering Intern, 2027",
+    "location": "Taipei / Banqiao, Taiwan",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027 (deadline Jan 15, 2027)",
+    "degree": "BS / MS (penultimate yr)",
+    "pay": "See posting",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Consumer hardware product design engineering internship collaborating with EE, ME, and manufacturing partners in Taipei/Banqiao. Clean official URL (no locale override); Apply button verified live.",
+    "url": "https://www.google.com/about/careers/applications/jobs/results/136501832733074118-product-design-engineering-intern-2027",
+    "level": "Internship"
+  },
+  {
+    "company": "TSMC (台積電)",
+    "reqId": "22835",
+    "title": "2027 TSMC DNA Internship",
+    "location": "Hsinchu / Tainan / Taichung, Taiwan",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Summer 2027"
+    ],
+    "termLabel": "Summer 2027",
+    "degree": "BS / MS",
+    "pay": "See posting",
+    "visaBadge": "Intern working visa supported",
+    "langBadge": "English / Mandarin",
+    "adjacentTag": "Adjacent: Fab / R&D / Ops",
+    "status": "Verified Official + Apply",
+    "summary": "TSMC's flagship 2027 global internship program spanning R&D, IC design enablement, process, equipment, and fab engineering. Official posting supports intern working visa; Apply verified live.",
+    "url": "https://careers.tsmc.com/en_US/careers/JobDetail/2027-TSMC-DNA-Internship/22835",
+    "level": "Internship"
+  },
+  {
+    "company": "PSMC / Powerchip (力積電)",
+    "reqId": "PSMC-2027",
+    "title": "【預聘】實習工程師 (2027 Talent Pre-Hire & Intern)",
+    "location": "Hsinchu, Taiwan",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027"
+    ],
+    "termLabel": "Spring (2027/04–06) & Summer (2027/07–08)",
+    "degree": "BS Junior+ / MS",
+    "pay": "NTD 35,000–40,000/mo + NTD 20,000 bonus",
+    "visaBadge": "Local/TW enrollment",
+    "langBadge": "Mandarin required",
+    "adjacentTag": "Adjacent: Process / Equipment / R&D",
+    "status": "Verified Official + Apply",
+    "summary": "Official PSMC pre-hire internship (Spring apply 2026/10–2027/01; Summer 2027/01–05). Same official page also lists full-year Equipment Engineer Intern (2027/07–2028/06). 我要應徵 Apply button verified live.",
+    "url": "https://www.powerchip.com/zh-tw/join/index/other?d_target=bottom-link-title",
+    "level": "Internship"
+  },
+  {
+    "company": "Logitech",
+    "reqId": "148666",
+    "title": "(Spring Internship) Electrical Engineering Intern",
+    "location": "Hsinchu, Taiwan",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "terms": [
+      "Spring 2027"
+    ],
+    "termLabel": "Spring 2027 (Mar 2–Jun 30, 2027)",
+    "degree": "BS / MS",
+    "pay": "See posting",
+    "visaBadge": "Not explicitly banned",
+    "langBadge": "English / Mandarin",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Hybrid part-time Spring 2027 electrical engineering internship in Hsinchu supporting hardware validation, schematics, and lab testing. Apply button verified live on Logitech Workday.",
+    "url": "https://logitech.wd5.myworkdayjobs.com/en-US/Logitech/job/XMLNAME--Spring-Internship--Electrical-Engineering-Intern_148666",
+    "level": "Internship"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4753762005",
+    "title": "Post-Si Electrical Validation Engineer NCG",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time New Grad (0–2 yrs)",
+    "degree": "BS (EE / CE)",
+    "pay": "$140,000–$160,000/yr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Entry-level post-silicon electrical validation role characterizing high-speed PCIe Gen5/6/7, CXL, and DDR interfaces using high-bandwidth oscilloscopes, BERTs, and Python automation. Submit application verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4753762005"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4739405005",
+    "title": "Product Applications Engineer NCG (Sco 1)",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Application Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time New Grad",
+    "degree": "BS / MS (GPA 3.5+)",
+    "pay": "$140,000–$150,000/yr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Full-time NCG debugging PCIe Gen6 fabric switches across firmware, PCB hardware, and system-level integration in real data center environments. Strong C/Python and lab debug skills; Submit application verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4739405005"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4695147005",
+    "title": "Serdes Failure Analysis Engineer (NCG)",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time New Grad",
+    "degree": "BS (EE / CE)",
+    "pay": "$120,000–$140,000/yr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Early-career Product Quality Engineering role driving root-cause failure analysis for high-speed SERDES, PCIe, and Ethernet silicon using BERT, TDR, VNAs, and scopes. Submit application verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4695147005"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4731637005",
+    "title": "Platform Solutions Engineer NCG (CE)",
+    "location": "Cary, NC",
+    "region": "United States",
+    "category": "Solutions Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time New Grad",
+    "degree": "BS / MS (CE / CS / EE)",
+    "pay": "$130,000–$150,000/yr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "",
+    "status": "Verified Official + Apply",
+    "summary": "Customer-facing platform solutions role bridging computer engineering, system validation, firmware, and ecosystem enablement for rack-scale AI connectivity solutions. Submit application verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731637005"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4731636005",
+    "title": "Platform Solutions Thermal Engineer NCG",
+    "location": "Cary, NC",
+    "region": "United States",
+    "category": "Solutions Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time New Grad",
+    "degree": "BS / MS (ME / Aero / ChemE)",
+    "pay": "$130,000–$150,000/yr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "Adjacent: Thermal / System",
+    "status": "Verified Official + Apply",
+    "summary": "Works at the intersection of thermal engineering, platform architecture, and customer enablement to validate AI connectivity products inside real data center systems. Submit application verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731636005"
+  },
+  {
+    "company": "Astera Labs",
+    "reqId": "4731594005",
+    "title": "Applied AI NCG (Non Silicon)",
+    "location": "San Jose, CA",
+    "region": "United States",
+    "category": "Solutions Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time New Grad",
+    "degree": "BS / MS (CS / CE / EE / AI)",
+    "pay": "$140,000–$155,000/yr",
+    "visaBadge": "Asks sponsorship Q (no ban)",
+    "langBadge": "English",
+    "adjacentTag": "Adjacent: Applied AI / Internal Tools",
+    "status": "Verified Official + Apply",
+    "summary": "New college graduate role building, deploying, and evaluating AI/ML applications, copilots, and workflow automations for engineering and business stakeholders. Submit application verified live on Greenhouse.",
+    "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731594005"
+  },
+  {
+    "company": "TSMC Arizona",
+    "reqId": "22823",
+    "title": "TSMC Arizona - Module Equipment Engineer",
+    "location": "Phoenix, AZ",
+    "region": "United States",
+    "category": "Hardware Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time (Entry / 1+ yr pref.)",
+    "degree": "BS+ (EE / ME / Mechatronics)",
+    "pay": "See posting",
+    "visaBadge": "Legally eligible in US (no explicit ban)",
+    "langBadge": "English",
+    "adjacentTag": "Adjacent: Fab / Equipment",
+    "status": "Verified Official + Apply",
+    "summary": "Cleanroom module equipment engineering for N4/N3/N2 fabs in Phoenix, sustaining tool uptime, hardware enhancement, and vendor coordination. Apply button verified live on TSMC Careers.",
+    "url": "https://careers.tsmc.com/en_US/careers/JobDetail/TSMC-Arizona-Module-Equipment-Engineer/22823"
+  },
+  {
+    "company": "TSMC (台積電)",
+    "reqId": "22581",
+    "title": "【2027 TSMC RDSS&AO】Intelligent Manufacturing Engineer (IMC/MFG)",
+    "location": "Taiwan (Hsinchu / Taichung / Tainan)",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time 2027 New Grad (RDSS&AO)",
+    "degree": "BS+ (Engineering / CS)",
+    "pay": "See posting",
+    "visaBadge": "Taiwan hiring (visa per role)",
+    "langBadge": "Mandarin / English",
+    "adjacentTag": "Adjacent: Smart Mfg / CIM",
+    "status": "Verified Official + Apply",
+    "summary": "2027 TSMC New Grad program spanning smart manufacturing scheduling, factory automation (CIM), and AI/big-data fab operations. BS+ Engineering eligible for MFG & CIM tracks; Apply button verified live.",
+    "url": "https://careers.tsmc.com/en_US/careers/JobDetail/2027-TSMC-RDSS-AO-Intelligent-Manufacturing-Engineer-IMC-MFG/22581"
+  },
+  {
+    "company": "TSMC (台積電)",
+    "reqId": "22580",
+    "title": "【2027 TSMC RDSS&AO】Equipment Engineer (EQ)",
+    "location": "Taiwan (Hsinchu / Taichung / Tainan)",
+    "region": "Taiwan",
+    "category": "Hardware Engineer",
+    "level": "Full-Time New Grad",
+    "terms": [
+      "Full-Time 2027"
+    ],
+    "termLabel": "Full-Time 2027 New Grad (RDSS&AO)",
+    "degree": "BS+ (EE / ME / Automation)",
+    "pay": "See posting",
+    "visaBadge": "Taiwan hiring (visa per role)",
+    "langBadge": "Mandarin / English",
+    "adjacentTag": "Adjacent: Fab / Equipment",
+    "status": "Verified Official + Apply",
+    "summary": "2027 TSMC New Grad Equipment Engineer role mastering Nano Diffusion, Thin Film, Lithography, Etch, and Metrology tools with no prior experience required. Apply button verified live on TSMC Careers.",
+    "url": "https://careers.tsmc.com/en_US/careers/JobDetail/2027-TSMC-RDSS-AO-Equipment-Engineer-EQ/22580"
+  }
+];
 
     const CATEGORY_CLASS = {
       "Hardware Engineer": "cat-hardware",
@@ -1598,6 +1836,7 @@
     };
 
     const state = {
+      level: "All",
       region: "All",
       category: "All",
       term: "All",
@@ -1618,13 +1857,14 @@
     function getFilteredJobs() {
       const q = state.search.trim().toLowerCase();
       let list = JOBS.filter((j) => {
+        if (state.level !== "All" && j.level !== state.level) return false;
         if (state.region !== "All" && j.region !== state.region) return false;
         if (state.category !== "All" && j.category !== state.category) return false;
-        if (state.term !== "All" && !j.terms.includes(state.term)) return false;
+        if (state.term !== "All" && j.level === "Internship" && !j.terms.includes(state.term)) return false;
         if (q) {
           const hay = [
             j.company, j.title, j.location, j.region, j.category,
-            j.termLabel, j.degree, j.summary, j.reqId, j.visaBadge, j.langBadge, j.adjacentTag
+            j.level, j.termLabel, j.degree, j.summary, j.reqId, j.visaBadge, j.langBadge, j.adjacentTag
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1648,20 +1888,38 @@
     }
 
     function updateKPIs(filtered) {
+      // Dynamic Region tab counts for active Level
+      const byLevel = state.level === "All" ? JOBS : JOBS.filter((j) => j.level === state.level);
+      document.getElementById("count-All").textContent = byLevel.length;
+      document.getElementById("count-United States").textContent = byLevel.filter((j) => j.region === "United States").length;
+      document.getElementById("count-Canada").textContent = byLevel.filter((j) => j.region === "Canada").length;
+      document.getElementById("count-Taiwan").textContent = byLevel.filter((j) => j.region === "Taiwan").length;
+
+      // Dynamic Level switcher counts for active Region
+      const byRegion = state.region === "All" ? JOBS : JOBS.filter((j) => j.region === state.region);
+      document.getElementById("level-count-All").textContent = byRegion.length;
+      document.getElementById("level-count-Internship").textContent = byRegion.filter((j) => j.level === "Internship").length;
+      document.getElementById("level-count-Full-Time New Grad").textContent = byRegion.filter((j) => j.level === "Full-Time New Grad").length;
+
+      // KPI cards for currently filtered list
       document.getElementById("kpiTotal").textContent = filtered.length;
       document.getElementById("kpiUS").textContent = filtered.filter((j) => j.region === "United States").length;
       document.getElementById("kpiCA").textContent = filtered.filter((j) => j.region === "Canada").length;
       document.getElementById("kpiTW").textContent = filtered.filter((j) => j.region === "Taiwan").length;
       document.getElementById("kpiCompanies").textContent = new Set(filtered.map((j) => j.company)).size;
 
-      document.getElementById("resultsSummary").innerHTML =
-        `Showing <strong>${filtered.length}</strong> verified open position${filtered.length === 1 ? "" : "s"}` +
-        (state.region !== "All" ? ` in <strong>${escapeHtml(state.region)}</strong>` : "");
+      // Gracefully dim Term filter pills when Full-Time New Grad is selected
+      const termRow = document.getElementById("termFilterRow");
+      const termHint = document.getElementById("termHint");
+      if (termRow && termHint) {
+        const isNCG = state.level === "Full-Time New Grad";
+        termRow.classList.toggle("term-row-disabled", isNCG);
+        termHint.style.display = isNCG ? "inline" : "none";
+      }
 
+      // Show Taiwan market callout when Taiwan tab is selected
       const twNote = document.getElementById("taiwanNote");
-      twNote.style.display = (state.region === "Taiwan" || (state.region === "All" && filtered.some((j) => j.region === "Taiwan")))
-        ? "flex"
-        : "none";
+      if (twNote) twNote.style.display = state.region === "Taiwan" ? "flex" : "none";
     }
 
     function renderGrid(list) {
@@ -1675,7 +1933,7 @@
                 <div class="region-text">${escapeHtml(j.location)}</div>
               </div>
             </div>
-            <span class="verified-badge"><span class="verified-dot"></span>Verified Open</span>
+            <span class="verified-badge"><span class="verified-dot"></span>Verified Official + Apply</span>
           </div>
 
           <h2 class="job-title">${escapeHtml(j.title)}</h2>
@@ -1774,6 +2032,18 @@
       container.innerHTML = state.view === "grid" ? renderGrid(filtered) : renderTable(filtered);
     }
 
+    
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.level = btn.dataset.level;
+        document.querySelectorAll(".level-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        render();
+      });
+    });
+
     document.querySelectorAll(".region-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.region = btn.dataset.region;
@@ -1830,6 +2100,8 @@
     });
 
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      state.level = "All";
+      document.querySelectorAll(".level-btn").forEach((b) => { const on = b.dataset.level === "All"; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
       state.region = "All";
       state.category = "All";
       state.term = "All";

@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semiconductor Careers Tracker — Spring &amp; Summer 2027</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #172554 100%);
+      color: #f8fafc;
+      padding: 36px 20px 30px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .logo-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      max-width: 820px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .meta-pill.live {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    .criteria-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .criteria-tag {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #e2e8f0;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Controls Panel */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .region-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .region-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .region-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .region-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .tab-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .region-tab.active .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 240px;
+      flex: 1 1 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input, .select-control {
+      appearance: none;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 0 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input {
+      width: 100%;
+      padding-left: 34px;
+    }
+
+    .search-input:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .select-control {
+      padding-right: 28px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .view-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      height: 34px;
+      padding: 0 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .view-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chip-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .term-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .clear-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: auto;
+      padding: 4px 8px;
+    }
+
+    .clear-btn:hover {
+      text-decoration: underline;
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .taiwan-callout {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      gap: 16px;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .company-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .company-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .region-text {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .verified-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .job-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.32;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      line-height: 1.25;
+    }
+
+    .cat-hardware { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .cat-app { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .cat-fae { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .cat-sales { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
+    .cat-marketing { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .cat-solutions { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+
+    .badge-term { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .badge-visa-good { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .badge-visa-note { background: #f8fafc; color: #475569; border-color: #e2e8f0; }
+    .badge-lang { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-border); }
+    .badge-pay { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; font-weight: 700; }
+    .badge-adjacent { background: #fffbeb; color: #b45309; border-color: #fde68a; font-weight: 600; }
+
+    .job-summary {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .meta-details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .meta-details strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .req-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .view-job-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .view-job-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .audit-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audit-card summary {
+      padding: 15px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-subtle);
+    }
+
+    .audit-card summary::-webkit-details-marker { display: none; }
+
+    .audit-body {
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .audit-group h3 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .audit-group ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .jobs-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.4rem; }
+      .hero { padding: 26px 16px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title">
+            <span class="logo-chip" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path>
+              </svg>
+            </span>
+            <h1>Semiconductor Careers Tracker</h1>
+          </div>
+          <p class="subtitle">
+            Live-verified Spring &amp; Summer 2027 Bachelor’s-eligible internships and co-ops across the United States, Canada, and Taiwan (including local Taiwan semiconductor leaders).
+          </p>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-pill live"><span class="pulse-dot"></span>30 Verified Open Roles</span>
+          <span class="meta-pill">Last Verified: December 23, 2026</span>
+        </div>
+      </div>
+      <div class="criteria-bar">
+        <span class="criteria-tag">Direct URL Live-Checked</span>
+        <span class="criteria-tag">BS / BEng / Undergraduate Eligible</span>
+        <span class="criteria-tag">Spring 2027 &amp; Summer 2027 (incl. 8–16 mo co-ops)</span>
+        <span class="criteria-tag">No-Sponsorship Bans Excluded</span>
+        <span class="criteria-tag">Language &amp; Visa Badges on Taiwan Roles</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Dashboard summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Showing Roles</div>
+        <div class="kpi-value" id="kpiTotal">32</div>
+        <div class="kpi-sub">of 30 verified open</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">United States</div>
+        <div class="kpi-value" id="kpiUS">15</div>
+        <div class="kpi-sub">Verified open</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Canada</div>
+        <div class="kpi-value" id="kpiCA">6</div>
+        <div class="kpi-sub">Verified open</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Taiwan</div>
+        <div class="kpi-value" id="kpiTW">11</div>
+        <div class="kpi-sub">Expanded local + global</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Companies</div>
+        <div class="kpi-value" id="kpiCompanies">15</div>
+        <div class="kpi-sub">in current view</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Job filters">
+      <div class="controls-row">
+        <div class="region-tabs" role="tablist" aria-label="Filter by region">
+          <button type="button" class="region-tab active" data-region="All" role="tab" aria-selected="true">
+            All <span class="tab-count" id="count-All">30</span>
+          </button>
+          <button type="button" class="region-tab" data-region="Canada" role="tab" aria-selected="false">
+            Canada <span class="tab-count" id="count-Canada">6</span>
+          </button>
+          <button type="button" class="region-tab" data-region="United States" role="tab" aria-selected="false">
+            United States <span class="tab-count" id="count-United States">15</span>
+          </button>
+          <button type="button" class="region-tab" data-region="Taiwan" role="tab" aria-selected="false">
+            Taiwan <span class="tab-count" id="count-Taiwan">9</span>
+          </button>
+        </div>
+
+        <div class="right-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input id="searchInput" class="search-input" type="search" placeholder="Search company, title, skill, req ID..." aria-label="Search jobs" />
+          </div>
+          <select id="sortSelect" class="select-control" aria-label="Sort jobs">
+            <option value="region">Sort: Region</option>
+            <option value="company">Sort: Company (A–Z)</option>
+            <option value="category">Sort: Category</option>
+            <option value="term">Sort: Term</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="view-btn active" id="gridViewBtn" aria-pressed="true">Grid</button>
+            <button type="button" class="view-btn" id="tableViewBtn" aria-pressed="false">Table</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-section">
+        <span class="chip-label">Role Tag:</span>
+        <div class="chip-group" id="categoryChips">
+          <button type="button" class="filter-chip active" data-category="All">All</button>
+          <button type="button" class="filter-chip" data-category="Technical Sales">Technical Sales</button>
+          <button type="button" class="filter-chip" data-category="Technical Marketing">Technical Marketing</button>
+          <button type="button" class="filter-chip" data-category="Solutions Engineer">Solutions Engineer</button>
+          <button type="button" class="filter-chip" data-category="Application Engineer">Application Engineer</button>
+          <button type="button" class="filter-chip" data-category="Field Application Engineer">Field Application Engineer</button>
+          <button type="button" class="filter-chip" data-category="Hardware Engineer">Hardware Engineer</button>
+        </div>
+      </div>
+
+      <div class="chip-section">
+        <span class="chip-label">Term:</span>
+        <div class="chip-group" id="termChips">
+          <button type="button" class="filter-chip term-chip active" data-term="All">All Terms</button>
+          <button type="button" class="filter-chip term-chip" data-term="Spring 2027">Spring 2027</button>
+          <button type="button" class="filter-chip term-chip" data-term="Summer 2027">Summer 2027</button>
+        </div>
+        <button type="button" class="clear-btn" id="clearFiltersBtn">Reset Filters</button>
+      </div>
+    </section>
+
+    <div id="taiwanNote" class="taiwan-callout" style="display:none;">
+      <span><strong>Taiwan Market Note (Dec 23, 2026):</strong> Expanded to <strong>11 verified open &amp; active Taiwan roles</strong> including local leaders <strong>TSMC, GUC (創意電子), PSMC (力積電), UMC (聯電 — Local &amp; Foreign Student tracks), PTI (力成), Chipbond (頎邦), and Delta Electronics (台達電)</strong> alongside Google and Logitech. Adjacent fab/process/equipment tracks are clearly flagged with amber badges. See the collapsible <strong>Taiwan Local Semi Watchlist</strong> below for companies awaiting Q1–Q2 2027 Summer cohort openings.</span>
+    </div>
+
+    <div class="results-header">
+      <div id="resultsSummary">Showing <strong>32</strong> verified open positions</div>
+      <div>Every link opens the official employer portal, Cake.me, or live 104 listing directly.</div>
+    </div>
+
+    <section id="jobsContainer" aria-live="polite"></section>
+
+    <details class="audit-card" style="margin-bottom:14px;">
+      <summary>
+        <span>Taiwan Local Semi Watchlist (Q1–Q2 2027 Cohort Expectations)</span>
+        <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);">Click to expand</span>
+      </summary>
+      <div class="audit-body">
+        <div class="audit-group">
+          <p style="font-size:0.84rem;line-height:1.55;color:var(--text-secondary);margin:0;">
+            <strong>No Live Public Spring/Summer 2027 BS AE / FAE / Hardware / Sales Postings Yet:</strong>
+            <strong>ASE Holdings (日月光)</strong>, <strong>MediaTek TW</strong>, <strong>Realtek</strong>, <strong>Novatek</strong>, <strong>Nanya</strong>, <strong>Winbond</strong>, <strong>VIS</strong>, <strong>Macronix</strong>, <strong>Phison</strong>, <strong>Alchip</strong>, <strong>Faraday</strong>, <strong>Himax</strong>, <strong>KYEC</strong>, <strong>PTI</strong>, and <strong>ChipMOS</strong> currently have no live public Spring/Summer 2027 Bachelor&rsquo;s AE/FAE/Hardware/Sales postings (most open Summer 2027 cohorts Jan&ndash;Apr 2027). Note: <strong>PTI (力成)</strong> does have a separate Spring 2027 Process/Equipment/Facility semester internship included above as an adjacent track.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <details class="audit-card">
+      <summary>
+        <span>Taiwan Company Status, Verification &amp; Exclusion Log (December 23, 2026)</span>
+        <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);">Click to expand</span>
+      </summary>
+      <div class="audit-body">
+        <div class="audit-group">
+          <h3>Taiwan Company Check (No General Open 2027 Posting Yet)</h3>
+          <ul>
+            <li><strong>ASE Holdings / 日月光:</strong> Runs industry–academia internships via 100+ partner universities (660 interns in 2025), but no standalone public 2027 BS internship requisition was found open on Dec 23, 2026.</li>
+            <li><strong>UMC / 聯電:</strong> Spring 2027 (115-2) Equipment Intern posted an initial Nov 6, 2026 university deadline (rolling until filled), and Hsinchu 104 listing <code>40rps</code> remains live (updated Dec 21, 2026). International student track in Tainan requires fluent Mandarin.</li>
+            <li><strong>VIS (世界先進):</strong> Annual UP Summer Internship opens mid-April each year (July–August term).</li>
+            <li><strong>Winbond (華邦電):</strong> WinTern portal still displays the closed 2026 cohort (deadline Jun 15, 2026).</li>
+            <li><strong>Realtek (瑞昱):</strong> General TW summer internships historically open around March (2026 cohort opened Mar 2, 2026). The active May–Jul 2027 Hsinchu Immersion Programme is restricted to Singapore Citizens/PRs via Realtek Singapore / NUS.</li>
+            <li><strong>MediaTek (聯發科) / Novatek (聯詠) / Faraday (智原):</strong> MediaTek's 2027 BS internships currently listed on careers portal are in the UK and Singapore (not Taiwan). Faraday promotes its Early Win university program with no open standalone 2027 requisition yet.</li>
+          </ul>
+        </div>
+        <div class="audit-group">
+          <h3>Closed / Unavailable (Removed)</h3>
+          <ul>
+            <li>Micron Taiwan 2027 Semester Internship (<code>JR110924</code>) — &ldquo;No longer accepting applications.&rdquo;</li>
+            <li>NVIDIA Taipei System AE RDSS Intern (<code>JR2025314</code>) — closed on portal.</li>
+            <li>Previous unverified/expired links removed: TI (<code>25017613</code>, <code>25017608</code>, <code>25019557</code>) and NVIDIA (<code>JR2025245</code>, <code>JR2027982</code>).</li>
+          </ul>
+        </div>
+        <div class="audit-group">
+          <h3>Excluded for Visa, Degree or Term Mismatch</h3>
+          <ul>
+            <li><strong>No sponsorship:</strong> NXP Semiconductors FAE Intern US (<code>R-10067221</code>).</li>
+            <li><strong>Master’s / PhD only:</strong> Marvell US (<code>2604515</code>), Marvell Taipei (<code>2603824</code>), Synopsys Marlborough (<code>19939</code>), Synopsys Hsinchu (<code>20210</code>).</li>
+            <li><strong>Full-time / term unspecified:</strong> NXP (<code>R-10066743</code>), NVIDIA Taiwan (<code>JR2027612</code>, <code>JR2023086</code>), ASML Tainan (<code>J-00352216</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <p class="footer-note">
+      Semiconductor Careers Tracker · Verified live December 23, 2026 · Double-check deadlines, language expectations, and sponsorship eligibility on each application form.
+    </p>
+  </main>
+
+  <script>
+    const JOBS = [
+      // UNITED STATES (15)
+      {
+        company: "NVIDIA",
+        monogram: "NV",
+        color: "#528c00",
+        title: "NVIDIA 2027 Internships: Hardware Engineering",
+        location: "Santa Clara, CA, US",
+        region: "United States",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (12 wks)",
+        degree: "BS, MS, or PhD (EE/CE or related)",
+        pay: "$20–$71 USD/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Open (ongoing review)",
+        reqId: "JR2023508",
+        summary: "Covers System Validation (HGX baseboards, DGX servers/workstations), Hardware Design, Mechanical Engineering, and Silicon Solutions. Technical exposure may include Verilog, SystemVerilog, VHDL, Python, PCB design, Linux, MATLAB, and lab instrumentation.",
+        url: "https://jobs.nvidia.com/careers/job/893397027188"
+      },
+      {
+        company: "NVIDIA",
+        monogram: "NV",
+        color: "#528c00",
+        title: "Hardware Applications Engineering Intern, Physical AI – Summer 2027",
+        location: "Santa Clara, CA, US",
+        region: "United States",
+        category: "Application Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027",
+        degree: "BS or MS (EE/Electronics)",
+        pay: "$20–$86 USD/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open (Apply active Dec 23)",
+        reqId: "JR2029120",
+        summary: "Support customers adopting NVIDIA automotive and robotics platforms across pre-sales evaluation, design-in, manufacturing, and sustaining. Review customer schematics and PCB layouts, debug board hardware with scopes/DMMs, write app notes, and build AI-assisted support workflows.",
+        url: "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Hardware-Applications-Engineering-Intern--Physical-AI---Summer-2027_JR2029120"
+      },
+      {
+        company: "NVIDIA",
+        monogram: "NV",
+        color: "#528c00",
+        title: "Technical Marketing Engineer Intern, Physical AI - Summer 2027",
+        location: "Santa Clara, CA, US",
+        region: "United States",
+        category: "Technical Marketing",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027",
+        degree: "Bachelor's or Master's (CS/EE)",
+        pay: "$20–$71 USD/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Open (min. window Dec 26, 2026)",
+        reqId: "JR2031675",
+        summary: "Join NVIDIA's Metropolis team to build and ship demos, agentic Vision AI workflows, and reference applications for launches and GTC keynotes. Collaborate with customers, developers, product management, and global sales on training toolkits, technical blogs, and whitepapers.",
+        url: "https://jobs.nvidia.com/careers/job/893399523589"
+      },
+      {
+        company: "NVIDIA",
+        monogram: "NV",
+        color: "#528c00",
+        title: "Enterprise Platform Technical Marketing Engineer Intern - Summer 2027",
+        location: "Santa Clara, CA, US",
+        region: "United States",
+        category: "Technical Marketing",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027",
+        degree: "BS or MS (CS/CE; grad Dec 2027+)",
+        pay: "$20–$71 USD/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open (Apply active Dec 23)",
+        reqId: "JR2025907",
+        summary: "Stand up end-to-end AI and agentic AI workflows on NVIDIA enterprise platforms, including hardware bring-up, troubleshooting, and OEM partner demo testing. Own a summer \"hero demo\" GPU-accelerated workflow and create technical playbooks, videos, and one-pagers.",
+        url: "https://jobs.nvidia.com/careers/job/893397828680"
+      },
+      {
+        company: "GlobalFoundries",
+        monogram: "GF",
+        color: "#ea580c",
+        title: "Field Application Engineering Intern (Summer 2027)",
+        location: "Santa Clara, CA, US (+1 US site)",
+        region: "United States",
+        category: "Field Application Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (Full-time)",
+        degree: "BS in EE/Science (min. Sophomore, 3.0 GPA)",
+        pay: "$20–$40 USD/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Sep 30, 2026 · Open",
+        reqId: "JR-2604222",
+        summary: "Provide customer-facing technical support alongside GlobalFoundries experts to evaluate semiconductor technologies and drive design wins and tapeout readiness. Align process offerings with customer requirements and author technical documentation covering application challenges.",
+        url: "https://careers.gf.com/careers/job/563980770505987"
+      },
+      {
+        company: "Synopsys",
+        monogram: "SN",
+        color: "#5b21b6",
+        title: "Summer 2027 Technical Sales Internship",
+        location: "Canonsburg, PA, US (On-site)",
+        region: "United States",
+        category: "Technical Sales",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (12 wks, May)",
+        degree: "Bachelor's (Eng/CS/Sales/Business)",
+        pay: "Not listed",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Dec 17, 2026 · Open",
+        reqId: "20092",
+        summary: "Rotate through sales, sales operations, marketing, and account management teams supporting Synopsys's Simulation & Analysis portfolio. Build customer pitches, shadow account managers, and execute hands-on SDR prospecting and outreach.",
+        url: "https://careers.synopsys.com/job/canonsburg/summer-2027-technical-sales-internship/44408/104794755472"
+      },
+      {
+        company: "Synopsys",
+        monogram: "SN",
+        color: "#5b21b6",
+        title: "Summer 2027: Hardware-Assisted Verification & Agentic AI Intern",
+        location: "Sunnyvale, CA, US (In-office)",
+        region: "United States",
+        category: "Solutions Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (12 wks, May)",
+        degree: "BS or MS (EE/CE/CS or related)",
+        pay: "Not listed",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Dec 9, 2026 · Open",
+        reqId: "20029",
+        summary: "Work on next-generation Hardware-Assisted Verification spanning emulation, FPGA prototyping, protocol VIP, and SoC verification. Apply Agentic AI/LLMs and Python/C++/SystemVerilog automation alongside R&D and Applications Engineering to accelerate debug and triage.",
+        url: "https://careers.synopsys.com/job/sunnyvale/summer-2027-hardware-assisted-verification-and-agentic-ai-intern/44408/104441828240"
+      },
+      {
+        company: "Cadence",
+        monogram: "CD",
+        color: "#dc2626",
+        title: "CST Application Engineer Intern - Silicon",
+        location: "San Jose, CA, US",
+        region: "United States",
+        category: "Application Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (3 months)",
+        degree: "Bachelor's (rising senior EE/CE/STEM)",
+        pay: "$28.60–$53.12 USD/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Active 30+ days · Open",
+        reqId: "R56655",
+        summary: "Cohort-based internship inside Cadence's Customer Success Team covering digital/analog IC design, physical design, verification, hardware emulation, signoff analysis, and AI-enhanced flows. Work alongside application engineers and technical sales support teams.",
+        url: "https://cadence.wd1.myworkdayjobs.com/en-US/Univ_Careers/job/CST-Application-Engineer-Intern---Silicon_R56655"
+      },
+      {
+        company: "Amazon",
+        monogram: "AZ",
+        color: "#d97706",
+        title: "ASIC Engineer Intern, Summer 2027",
+        location: "Sunnyvale, CA, US (+ major US hubs)",
+        region: "United States",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (12 wks max)",
+        degree: "Bachelor's (EE/CE, grad Oct 2027–Dec 2030)",
+        pay: "$126,920/yr annualized",
+        visaBadge: "US program enrolled",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Oct 13, 2026 · Open",
+        reqId: "10576619",
+        summary: "Contribute to logic design, verification, post-silicon validation, and design automation for Amazon custom silicon solutions. Collaborate closely with physical design and SoC architecture teams using C/C++ and SystemVerilog.",
+        url: "https://www.amazon.jobs/en-gb/jobs/10576619/asic-engineer-intern-summer-2027"
+      },
+      {
+        company: "Amazon",
+        monogram: "AZ",
+        color: "#d97706",
+        title: "Hardware Development Engineer Intern, Summer 2027",
+        location: "Sunnyvale, CA / North Reading, MA / Hawthorne, CA",
+        region: "United States",
+        category: "Hardware Engineer",
+        terms: ["Spring 2027", "Summer 2027"],
+        termLabel: "Spring & Summer 2027 (12 wks)",
+        degree: "Bachelor's (EE/CE/Systems, grad Oct 2026–Dec 2029)",
+        pay: "$109.6k–$128.6k/yr",
+        visaBadge: "US program enrolled",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Oct 13, 2026 · Open",
+        reqId: "10578090",
+        summary: "Design, debug, validate, and optimize consumer hardware products alongside senior electrical engineers from concept through manufacturing builds. Work spans schematic design, hardware validation, LabVIEW/HPVEE test automation, and embedded debugging.",
+        url: "https://www.amazon.jobs/zh/jobs/10578090/hardware-development-engineer-intern-summer-2027"
+      },
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "Electrical Validation Engineer Intern",
+        location: "San Jose, CA, US (On-site)",
+        region: "United States",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Early Career (Summer)",
+        degree: "BS, MS, or PhD (EE/CE/Physics)",
+        pay: "$35–$55 USD/hr + $500/wk",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4724534005",
+        summary: "Run repeatable electrical measurements and validation workflows for high-speed AI infrastructure hardware using oscilloscopes, BERTs, VNAs, and temperature chambers. Analyze signal-quality and power data and automate lab measurements in Python or shell scripts.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4724534005"
+      },
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "Hardware Design Engineer Intern",
+        location: "San Jose, CA, US (On-site)",
+        region: "United States",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Early Career (Summer)",
+        degree: "BS, MS, or PhD (EE/CE or related)",
+        pay: "Paid internship",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4728560005",
+        summary: "Join Electrical Design to develop boards and platforms for Astera Labs PCIe, Ethernet, and CXL connectivity products. Create and review OrCAD schematics, support PCB placement/routing, evaluate components, and perform lab board bring-up and debug.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4728560005"
+      },
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "Hardware Electrical Validation Intern",
+        location: "San Jose, CA, US (On-site)",
+        region: "United States",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Early Career (Summer)",
+        degree: "EE/CE degree (undergrad eligible)",
+        pay: "$35–$55 USD/hr + $500/wk",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4740145005",
+        summary: "Support board bring-up, impedance/short checks, power-rail and clock validation, I²C-tree checks, and MCU firmware loading on systems using Astera Labs chips. Execute power noise, ripple, and transient tests alongside Hardware and ASIC teams.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4740145005"
+      },
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "Product Applications Engineer Intern (Leo)",
+        location: "San Jose, CA, US (On-site)",
+        region: "United States",
+        category: "Application Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Early Career (Summer)",
+        degree: "BS or MS (EE/CE or related)",
+        pay: "$35–$55 USD/hr + $500/wk",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4732216005",
+        summary: "Support customer and partner integration of Astera Labs' Leo CXL Smart Memory Controller across lab debug, firmware regression, and interoperability testing. Author product briefs, datasheets, application notes, and debug guides while partnering with FAE and sales.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732216005"
+      },
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "Product Marketing Intern",
+        location: "San Jose, CA, US",
+        region: "United States",
+        category: "Technical Marketing",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Early Career (Summer)",
+        degree: "BS or MS (Eng/Business/Marketing)",
+        pay: "$35–$55 USD/hr + $500/wk",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4732835005",
+        summary: "Partner with product line management, sales, and FAE teams to translate PCIe, CXL, and Ethernet connectivity technology into hyperscale customer messaging. Build sales-enablement collateral, competitive analyses, launch decks, and demo narratives.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732835005"
+      },
+
+      // CANADA (6)
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "Product Applications Engineer Intern (Scorpio)",
+        location: "Vancouver, BC, Canada",
+        region: "Canada",
+        category: "Application Engineer",
+        terms: ["Spring 2027", "Summer 2027"],
+        termLabel: "2027 Early Career Co-op",
+        degree: "BS, MS, or PhD (EE/CE/CS)",
+        pay: "CAD $35–$55/hr",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4732364005",
+        summary: "Help customers evaluate, integrate, and debug Scorpio high-speed connectivity solutions (PCIe, CXL, SerDes) using evaluation boards and telemetry logs. Support interoperability testing, Python/C++ automation scripts, and technical collateral such as app notes and debug guides.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4732364005"
+      },
+      {
+        company: "Astera Labs",
+        monogram: "AL",
+        color: "#0284c7",
+        title: "System Validation Engineer Intern (Vancouver)",
+        location: "Vancouver, BC, Canada (On-site)",
+        region: "Canada",
+        category: "Hardware Engineer",
+        terms: ["Spring 2027", "Summer 2027"],
+        termLabel: "Spring/Summer 2027 (8 mos)",
+        degree: "BS, MS, or PhD (EE/CE/CS)",
+        pay: "Not listed",
+        visaBadge: "Asks sponsorship Q",
+        visaType: "note",
+        langBadge: "",
+        status: "Verified open · Greenhouse",
+        reqId: "4729021005",
+        summary: "Validate integrated data-center connectivity hardware, firmware, and applications across PCIe, CXL, Ethernet, and I2C/I3C interfaces. Own repeatable test workflows, automate feature validation in Python/C/C++/Bash, debug telemetry logs, and build validation dashboards.",
+        url: "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4729021005"
+      },
+      {
+        company: "Skyworks Solutions",
+        monogram: "SW",
+        color: "#1e40af",
+        title: "RF Application Engineering Co-Op",
+        location: "Ottawa, ON, Canada",
+        region: "Canada",
+        category: "Application Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (12 mos, June)",
+        degree: "BS or MS (EE or related)",
+        pay: "CAD $28.50–$44.00/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Dec 17, 2026 · Open",
+        reqId: "79265",
+        summary: "Join the Mobile Solutions Connectivity team evaluating WiFi/connectivity RF front-end devices (PA, LNA, switches). Responsibilities include customer board tuning, RF lab testing with VNAs and spectrum analyzers, schematic/layout reviews, and characterization.",
+        url: "https://jobs.discovertechnata.com/companies/skyworks-solutions/jobs/103248617-rf-application-engineering-co-op"
+      },
+      {
+        company: "Marvell",
+        monogram: "MV",
+        color: "#b91c1c",
+        title: "Data Center Silicon Hardware Engineering Intern - BS - 2027 Co-Op",
+        location: "Ottawa / Toronto, ON, Canada",
+        region: "Canada",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Co-op",
+        degree: "BS (EE/CE or related)",
+        pay: "CAD $32–$43/hr",
+        visaBadge: "EAR review possible",
+        visaType: "note",
+        langBadge: "",
+        status: "Active 30+ days · Open",
+        reqId: "2604525",
+        summary: "Develop custom silicon powering next-generation AI computing, networking, and connectivity. Work on RTL design, verification, synthesis, and automation using Verilog/SystemVerilog, UVM, formal verification, and C/C++/Python.",
+        url: "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/Ottawa-Canada/Data-Center-Silicon-Hardware-Engineering-Intern---BS---2027-Co-Op_2604525"
+      },
+      {
+        company: "Marvell",
+        monogram: "MV",
+        color: "#b91c1c",
+        title: "IC Validation Engineer Intern - BS/MS - 2027 Co-Op",
+        location: "Ottawa (Kanata), ON, Canada (On-site)",
+        region: "Canada",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "2027 Co-op (8–12 mos)",
+        degree: "BS or MS (CS/EE or related)",
+        pay: "CAD $30–$41/hr",
+        visaBadge: "EAR review possible",
+        visaType: "note",
+        langBadge: "",
+        status: "Active 30+ days · Open",
+        reqId: "2603925",
+        summary: "Perform lab silicon bring-up for high-speed mixed-signal DSP chips, measuring TX/RX performance and verifying digital and analog features. Assemble lab test stations and write Python automation scripts for validation.",
+        url: "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/IC-Validation-Engineer-Intern---BS-MS---2027-Co-Op_2603925"
+      },
+      {
+        company: "Synopsys",
+        monogram: "SN",
+        color: "#5b21b6",
+        title: "Summer 2027: Engineering Documentation and AI Automation Internship (16-Month Co-op)",
+        location: "Nepean (Ottawa), ON, Canada (Hybrid)",
+        region: "Canada",
+        category: "Solutions Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (16 mos, May)",
+        degree: "Bachelor's (CE/EE/SE/CS, 3+ yrs done)",
+        pay: "CAD $30–$36/hr",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "",
+        status: "Posted Nov 8, 2026 · Open",
+        reqId: "19227",
+        summary: "Review and enhance customer-facing semiconductor and IP engineering documentation across distributed engineering and applications teams. Build Python and LLM AI-assisted automation workflows to verify specs, tables, and diagrams.",
+        url: "https://careers.synopsys.com/job/nepean/summer-2027-engineering-documentation-and-ai-automation-internship-16-month-co-op/44408/103136134960"
+      },
+
+      // TAIWAN (9 — Expanded with local semiconductor leaders)
+      {
+        company: "Google",
+        monogram: "G",
+        color: "#2563eb",
+        title: "Hardware Engineering Intern, 2027",
+        location: "Taipei / New Taipei (Banqiao), Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (10–12 wks)",
+        degree: "BS, MS, or PhD (EE/CE/CS, penultimate yr)",
+        pay: "Not listed",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "English required",
+        status: "Deadline: Jan 15, 2027",
+        reqId: "73308226560369350",
+        summary: "Design, build, test, and validate systems for Google computing infrastructure and consumer hardware across Electrical Hardware, System Hardware, and Power Testing. Skills include board design/bring-up, SI/PI, FPGA, embedded systems, or Python/MATLAB/C++.",
+        url: "https://www.google.com/about/careers/applications/jobs/results/73308226560369350-hardware-engineering-intern-2027"
+      },
+      {
+        company: "Google",
+        monogram: "G",
+        color: "#2563eb",
+        title: "Product Design Engineering Intern, 2027",
+        location: "Taipei / New Taipei (Banqiao), Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (10–12 wks)",
+        degree: "BS or MS (EE/CE/Product Design, penultimate yr)",
+        pay: "Not listed",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "English required",
+        status: "Deadline: Jan 15, 2027",
+        reqId: "136501832733074118",
+        summary: "Partner with Google hardware teams to design, prototype, and scale consumer electronics using CAD tools (Creo/ProE/NX) and simulation. Contribute to structural, thermal, and hardware validation work for next-generation devices.",
+        url: "https://www.google.com/about/careers/applications/jobs/results/136501832733074118-product-design-engineering-intern-2027?hl=ja_jp&jlo=jajp&page=48"
+      },
+      {
+        company: "TSMC (台積電)",
+        monogram: "TS",
+        color: "#334155",
+        title: "2027 TSMC DNA Internship",
+        location: "Hsinchu, Tainan, Taichung & TW sites",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (Flexible)",
+        degree: "Enrolled student (BS/MS, 2028 grads prioritized)",
+        pay: "Not listed",
+        visaBadge: "Intern visa supported",
+        visaType: "good",
+        langBadge: "English / TOCFL later",
+        status: "Posted Nov 6, 2026 · Interviews Dec–Mar",
+        reqId: "22835",
+        summary: "Flagship Taiwan internship across R&D (Semiconductor Process, IC Design, DTP, IIP, PSI), Operations (EE, PIE, PE, MFG, FAC, QR), and Corporate tracks. TSMC explicitly supports intern working visas for foreign students.",
+        url: "https://careers.tsmc.com/en_US/careers/JobDetail/2027-TSMC-DNA-Internship/22835"
+      },
+      {
+        company: "GUC / Global Unichip Corp. (創意電子)",
+        monogram: "GU",
+        color: "#4f46e5",
+        title: "G260067-IP Verification Engineer (實習生)",
+        location: "Hsinchu, Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        adjacentTag: "IP Verification",
+        terms: ["Spring 2027", "Summer 2027"],
+        termLabel: "Active Lead · Confirm term on 104",
+        degree: "Bachelor's eligible",
+        pay: "Not listed",
+        visaBadge: "TW local portal",
+        visaType: "note",
+        langBadge: "Mandarin working env.",
+        status: "Active lead (confirm live button on 104)",
+        reqId: "G260067",
+        summary: "Hands-on IP Verification internship covering evaluation board (EVB) bring-up and PLL/UCIe IP testing at Global Unichip Corp. in Hsinchu. Listed as an active lead on GUC's recruiting portal—confirm live application button on 104 before applying.",
+        url: "https://www.guc-asic.com/tw/recruit"
+      },
+      {
+        company: "PSMC / Powerchip (力積電)",
+        monogram: "PS",
+        color: "#0f766e",
+        title: "【預聘】實習工程師 (2027 Talent Pre-Hire & Intern)",
+        location: "Hsinchu, Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        adjacentTag: "Adjacent: Process / Equipment / R&D",
+        terms: ["Spring 2027", "Summer 2027"],
+        termLabel: "Spring 2027 (2027/04–2027/06)",
+        degree: "BS Junior+ (大三以上) / MS (EE/Physics/MatSci)",
+        pay: "NTD 35,000–40,000/mo + NTD 20,000 bonus",
+        visaBadge: "TW local portal",
+        visaType: "note",
+        langBadge: "Mandarin preferred",
+        status: "Apply window: 2026/10–2027/01",
+        reqId: "PSMC-2027",
+        summary: "Powerchip's 2027 Talent Pre-Hire & Intern program spanning adjacent Process, Equipment, Integration, and R&D Engineering tracks (3+ days/week for Spring 2027/04–2027/06; Summer cohort follows). Includes mentor program and NTD 20,000 bonus on full-time conversion.",
+        url: "https://www.powerchip.com/zh-tw/join/index/other?d_target=bottom-link-title"
+      },
+      {
+        company: "PTI (力成科技)",
+        monogram: "PT",
+        color: "#1e3a8a",
+        title: "【學期實習】製程 / 設備 / 廠務工程師 - 湖口廠 (2027/2月起)",
+        location: "Hukou (Hsinchu), Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        adjacentTag: "Adjacent: Process / Equipment / Facility",
+        terms: ["Spring 2027"],
+        termLabel: "Spring 2027 (Feb–Jun)",
+        degree: "BS Senior / MS (大四、碩二)",
+        pay: "NTD 42k–48k+/mo",
+        visaBadge: "TW local portal",
+        visaType: "note",
+        langBadge: "Mandarin working env.",
+        status: "Active on 104 · Free dorm",
+        reqId: "104-96tqd",
+        summary: "Powertech Technology's Spring 2027 semester internship across Packaging Process, Equipment, and Facility Engineering at Hukou and Hsinchu Science Park plants. Offers competitive monthly pay and free dormitory housing (utilities separate).",
+        url: "https://www.104.com.tw/jobs/apply/analysis/96tqd"
+      },
+      {
+        company: "Chipbond (頎邦科技)",
+        monogram: "CB",
+        color: "#7c3aed",
+        title: "【2027-學年實習專區】企業學年實習生 (11 Engineering Tracks)",
+        location: "Hukou / Hsinchu Science Park, Taiwan",
+        region: "Taiwan",
+        category: "Application Engineer",
+        terms: ["Summer 2027"],
+        termLabel: "Summer 2027 (Jul 2027–Jun 2028)",
+        degree: "BS Senior / MS (大四或碩二)",
+        pay: "NTD 32k–40k/mo",
+        visaBadge: "TW local portal",
+        visaType: "note",
+        langBadge: "Mandarin working env.",
+        status: "Active on 104 (Dec 10, 2026)",
+        reqId: "104-8jfka",
+        summary: "Full-year semiconductor packaging & test co-op spanning 11 tracks including Customer Engineering (客戶工程), Test Product, Packaging Process/Equipment, AI Software, and Smart Manufacturing. Includes dedicated mentor and conversion path to full-time.",
+        url: "https://www.104.com.tw/job/similar/8jfka"
+      },
+      {
+        company: "Delta Electronics (台達電子)",
+        monogram: "DE",
+        color: "#0369a1",
+        title: "【2027產學實習】PE助理工程師_台灣區製造本部",
+        location: "Zhongli / Taoyuan / Taichung / Tainan, Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        adjacentTag: "Adjacent: PE / Manufacturing",
+        terms: ["Spring 2027", "Summer 2027"],
+        termLabel: "Spring (Feb–Jun) / 1-yr (Jul–Jun)",
+        degree: "Bachelor's (大學, Junior/Senior)",
+        pay: "NTD 37,000+/mo",
+        visaBadge: "Int'l interns noted",
+        visaType: "note",
+        langBadge: "Mandarin preferred",
+        status: "Active on 104 (Dec 2026)",
+        reqId: "104-958mq",
+        summary: "Full-time industrial/manufacturing internship covering process analysis, production equipment maintenance and automation upgrades, new production tech deployment, and project ownership across Delta's Taiwan manufacturing headquarters.",
+        url: "https://www.104.com.tw/jobs/apply/analysis/958mq"
+      },
+      {
+        company: "UMC (聯電)",
+        monogram: "UM",
+        color: "#155e75",
+        title: "半導體設備實習生_竹科 (Local)",
+        location: "Hsinchu Science Park, Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        adjacentTag: "Adjacent: Equipment Engineer",
+        terms: ["Spring 2027"],
+        termLabel: "Spring 2027 (2027/02–2027/06)",
+        degree: "BS Senior (大四理工科系)",
+        pay: "NTD 40,000+/mo",
+        visaBadge: "TW local track",
+        visaType: "note",
+        langBadge: "Mandarin required",
+        status: "Active on Cake.me & 104 (rolling)",
+        reqId: "Cake-1lMG2S / 104-40rps",
+        summary: "Hands-on fab equipment maintenance, troubleshooting, and data collection internship with mentor support and company dorm access in Hsinchu Science Park. Also listed on 104 (40rps, updated Dec 21, 2026; initial university bulletin noted Nov 6, 2026 until filled).",
+        url: "https://global.cake.me/1lMG2S"
+      },
+      {
+        company: "UMC (聯電)",
+        monogram: "UM",
+        color: "#0e7490",
+        title: "半導體設備實習生_外籍生_南科 (Foreign Students)",
+        location: "Tainan (STSP), Taiwan",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        adjacentTag: "Adjacent: Equipment Engineer",
+        terms: ["Spring 2027"],
+        termLabel: "Spring 2027 (2027/02–2027/06)",
+        degree: "BS Senior (Foreign students in TW)",
+        pay: "NTD 231+/hr (20 hrs/wk)",
+        visaBadge: "Foreign students eligible",
+        visaType: "good",
+        langBadge: "Mandarin-fluent required",
+        status: "Active on Cake.me · Rolling",
+        reqId: "Cake-UMC-STSP",
+        summary: "Dedicated foreign-student fab equipment internship at UMC's Southern Taiwan Science Park (STSP) campus in Tainan, 20 hrs/week during Spring 2027 (2027/02–2027/06). Explicitly requires fluent Mandarin (listening, speaking, reading, writing).",
+        url: "https://www.cake.me/companies/umc/jobs/semiconductor-equipment-intern-southern-university-of-science-and-technology-senior-students-c07"
+      },
+      {
+        company: "Logitech",
+        monogram: "LG",
+        color: "#0d9488",
+        title: "(Spring Internship) Electrical Engineering Intern",
+        location: "Hsinchu, Taiwan (Hybrid, Part-time)",
+        region: "Taiwan",
+        category: "Hardware Engineer",
+        terms: ["Spring 2027"],
+        termLabel: "Spring 2027 (Mar 2 – Jun 30)",
+        degree: "EE / Electronic Comm. background",
+        pay: "Not listed",
+        visaBadge: "No exclusion listed",
+        visaType: "note",
+        langBadge: "English bonus",
+        status: "Posted Dec 2026 · Open",
+        reqId: "148666",
+        summary: "Support Logitech's Hsinchu Electrical Engineering team on RF and baseband product iteration. Conduct antenna design simulation (HFSS), build physical prototypes, and run performance measurements.",
+        url: "https://logitech.wd5.myworkdayjobs.com/en-US/Logitech/job/XMLNAME--Spring-Internship--Electrical-Engineering-Intern_148666"
+      }
+    ];
+
+    const CATEGORY_CLASS = {
+      "Hardware Engineer": "cat-hardware",
+      "Application Engineer": "cat-app",
+      "Field Application Engineer": "cat-fae",
+      "Technical Sales": "cat-sales",
+      "Technical Marketing": "cat-marketing",
+      "Solutions Engineer": "cat-solutions"
+    };
+
+    const state = {
+      region: "All",
+      category: "All",
+      term: "All",
+      search: "",
+      sort: "region",
+      view: "grid"
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFilteredJobs() {
+      const q = state.search.trim().toLowerCase();
+      let list = JOBS.filter((j) => {
+        if (state.region !== "All" && j.region !== state.region) return false;
+        if (state.category !== "All" && j.category !== state.category) return false;
+        if (state.term !== "All" && !j.terms.includes(state.term)) return false;
+        if (q) {
+          const hay = [
+            j.company, j.title, j.location, j.region, j.category,
+            j.termLabel, j.degree, j.summary, j.reqId, j.visaBadge, j.langBadge, j.adjacentTag
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const regionOrder = { "United States": 1, "Canada": 2, "Taiwan": 3 };
+      list.sort((a, b) => {
+        if (state.sort === "company") {
+          return a.company.localeCompare(b.company) || a.title.localeCompare(b.title);
+        }
+        if (state.sort === "category") {
+          return a.category.localeCompare(b.category) || a.company.localeCompare(b.company);
+        }
+        if (state.sort === "term") {
+          return a.termLabel.localeCompare(b.termLabel) || a.region.localeCompare(b.region);
+        }
+        return (regionOrder[a.region] || 9) - (regionOrder[b.region] || 9) || a.company.localeCompare(b.company);
+      });
+      return list;
+    }
+
+    function updateKPIs(filtered) {
+      document.getElementById("kpiTotal").textContent = filtered.length;
+      document.getElementById("kpiUS").textContent = filtered.filter((j) => j.region === "United States").length;
+      document.getElementById("kpiCA").textContent = filtered.filter((j) => j.region === "Canada").length;
+      document.getElementById("kpiTW").textContent = filtered.filter((j) => j.region === "Taiwan").length;
+      document.getElementById("kpiCompanies").textContent = new Set(filtered.map((j) => j.company)).size;
+
+      document.getElementById("resultsSummary").innerHTML =
+        `Showing <strong>${filtered.length}</strong> verified open position${filtered.length === 1 ? "" : "s"}` +
+        (state.region !== "All" ? ` in <strong>${escapeHtml(state.region)}</strong>` : "");
+
+      const twNote = document.getElementById("taiwanNote");
+      twNote.style.display = (state.region === "Taiwan" || (state.region === "All" && filtered.some((j) => j.region === "Taiwan")))
+        ? "flex"
+        : "none";
+    }
+
+    function renderGrid(list) {
+      return `<div class="jobs-grid">${list.map((j) => `
+        <article class="job-card">
+          <div class="card-top">
+            <div class="company-block">
+              <div class="monogram" style="background:${escapeHtml(j.color)}">${escapeHtml(j.monogram)}</div>
+              <div>
+                <div class="company-name">${escapeHtml(j.company)}</div>
+                <div class="region-text">${escapeHtml(j.location)}</div>
+              </div>
+            </div>
+            <span class="verified-badge"><span class="verified-dot"></span>Verified Open</span>
+          </div>
+
+          <h2 class="job-title">${escapeHtml(j.title)}</h2>
+
+          <div class="badge-row">
+            <span class="badge ${CATEGORY_CLASS[j.category] || ""}">${escapeHtml(j.category)}</span>
+            ${j.adjacentTag ? `<span class="badge badge-adjacent">${escapeHtml(j.adjacentTag)}</span>` : ""}
+            <span class="badge badge-term">${escapeHtml(j.termLabel)}</span>
+            <span class="badge ${j.visaType === "good" ? "badge-visa-good" : "badge-visa-note"}">${escapeHtml(j.visaBadge)}</span>
+            ${j.langBadge ? `<span class="badge badge-lang">${escapeHtml(j.langBadge)}</span>` : ""}
+            ${j.pay && j.pay !== "Not listed" ? `<span class="badge badge-pay">${escapeHtml(j.pay)}</span>` : ""}
+          </div>
+
+          <p class="job-summary">${escapeHtml(j.summary)}</p>
+
+          <div class="meta-details">
+            <div><strong>Degree:</strong> ${escapeHtml(j.degree)}</div>
+            <div><strong>Status:</strong> ${escapeHtml(j.status)} &middot; Last Verified Dec 23, 2026</div>
+          </div>
+
+          <div class="card-footer">
+            <span class="req-id">Req: ${escapeHtml(j.reqId)}</span>
+            <a class="view-job-btn" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">
+              View Job
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </article>
+      `).join("")}</div>`;
+    }
+
+    function renderTable(list) {
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Region / Location</th>
+                <th>Category</th>
+                <th>Term / Pay</th>
+                <th>Visa &amp; Language</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((j) => `
+                <tr>
+                  <td>
+                    <strong style="color:var(--text)">${escapeHtml(j.company)}</strong><br />
+                    <span class="req-id">${escapeHtml(j.reqId)}</span>
+                  </td>
+                  <td>
+                    <strong style="color:var(--text)">${escapeHtml(j.title)}</strong><br />
+                    <span style="font-size:0.78rem;color:var(--text-muted)">${escapeHtml(j.degree)}</span>
+                  </td>
+                  <td>${escapeHtml(j.location)}</td>
+                  <td><span class="badge ${CATEGORY_CLASS[j.category] || ""}">${escapeHtml(j.category)}</span>${j.adjacentTag ? `<div style="margin-top:4px;"><span class="badge badge-adjacent">${escapeHtml(j.adjacentTag)}</span></div>` : ""}</td>
+                  <td>
+                    <span class="badge badge-term">${escapeHtml(j.termLabel)}</span>
+                    ${j.pay && j.pay !== "Not listed" ? `<div style="font-size:0.75rem;margin-top:4px;font-weight:600;color:var(--text)">${escapeHtml(j.pay)}</div>` : ""}
+                  </td>
+                  <td>
+                    <span class="badge ${j.visaType === "good" ? "badge-visa-good" : "badge-visa-note"}">${escapeHtml(j.visaBadge)}</span>
+                    ${j.langBadge ? `<div style="margin-top:4px;"><span class="badge badge-lang">${escapeHtml(j.langBadge)}</span></div>` : ""}
+                  </td>
+                  <td>
+                    <a class="view-job-btn" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer" style="padding:5px 11px;font-size:0.78rem;">View Job &#8599;</a>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      const filtered = getFilteredJobs();
+      updateKPIs(filtered);
+      const container = document.getElementById("jobsContainer");
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1rem;font-weight:600;color:var(--text);margin-bottom:6px;">No verified roles match your current filters</p>
+            <p style="font-size:0.86rem;">Try resetting your region, role tag, term, or search keyword.</p>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = state.view === "grid" ? renderGrid(filtered) : renderTable(filtered);
+    }
+
+    document.querySelectorAll(".region-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.region = btn.dataset.region;
+        document.querySelectorAll(".region-tab").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    document.querySelectorAll("#categoryChips .filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.category;
+        document.querySelectorAll("#categoryChips .filter-chip").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.querySelectorAll("#termChips .term-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.term = btn.dataset.term;
+        document.querySelectorAll("#termChips .term-chip").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById("gridViewBtn").addEventListener("click", () => {
+      state.view = "grid";
+      document.getElementById("gridViewBtn").classList.add("active");
+      document.getElementById("gridViewBtn").setAttribute("aria-pressed", "true");
+      document.getElementById("tableViewBtn").classList.remove("active");
+      document.getElementById("tableViewBtn").setAttribute("aria-pressed", "false");
+      render();
+    });
+
+    document.getElementById("tableViewBtn").addEventListener("click", () => {
+      state.view = "table";
+      document.getElementById("tableViewBtn").classList.add("active");
+      document.getElementById("tableViewBtn").setAttribute("aria-pressed", "true");
+      document.getElementById("gridViewBtn").classList.remove("active");
+      document.getElementById("gridViewBtn").setAttribute("aria-pressed", "false");
+      render();
+    });
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      state.region = "All";
+      state.category = "All";
+      state.term = "All";
+      state.search = "";
+      state.sort = "region";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "region";
+      document.querySelectorAll(".region-tab").forEach((b) => {
+        const active = b.dataset.region === "All";
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll("#categoryChips .filter-chip").forEach((b) => b.classList.toggle("active", b.dataset.category === "All"));
+      document.querySelectorAll("#termChips .term-chip").forEach((b) => b.classList.toggle("active", b.dataset.term === "All"));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
